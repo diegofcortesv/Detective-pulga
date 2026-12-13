@@ -34,7 +34,8 @@
     "agencia": "Agencia Medianoche",
     "locked": "Este portal sigue cerrado. ¡Pronto!",
     "den": "Mi guarida",
-    "solved": "¡Caso en marcha!"
+    "solved": "¡Caso en marcha!",
+    "badges": "Insignias"
   },
   "items": {
     "hilo": {
@@ -225,5 +226,60 @@
     "micDenied": "No hay micrófono. Cuéntala igual, Lumi te oye.",
     "fragment": "¡Fragmento 1 de 3!",
     "fragmentBody": "Dentro del cuerno brillaba esto. Un misterio une los tres mundos."
+  },
+  "badges": {
+    "title": "Insignias",
+    "detective": "Detective",
+    "hacker": "Hacker",
+    "count": "{n} de {t}",
+    "new": "¡Nueva insignia!",
+    "locked": "Aún no. {d}",
+    "tap": "Toca una insignia para leerla.",
+    "list": {
+      "primera_pista": {
+        "name": "Primera pista",
+        "desc": "Encuentra la primera pista del caso."
+      },
+      "testigos": {
+        "name": "Buena oreja",
+        "desc": "Habla con los tres testigos."
+      },
+      "te_pille": {
+        "name": "¡Te pillé!",
+        "desc": "Descubre al testigo que mintió."
+      },
+      "valiente": {
+        "name": "Valiente",
+        "desc": "Sobrevive a la noche con la linterna."
+      },
+      "teoria": {
+        "name": "Hilo rojo",
+        "desc": "Arma tu teoría en el tablero."
+      },
+      "caso_cerrado": {
+        "name": "Caso cerrado",
+        "desc": "Resuelve el caso del hotel."
+      },
+      "cesar": {
+        "name": "Rueda César",
+        "desc": "Descifra el mensaje de la terminal."
+      },
+      "pociones": {
+        "name": "Pocionista",
+        "desc": "Prepara las tres pociones exactas."
+      },
+      "punteria": {
+        "name": "Destello certero",
+        "desc": "Limpia las sombras del laboratorio."
+      },
+      "mente_rapida": {
+        "name": "Mente rápida",
+        "desc": "Acierta 15 cuentas en total."
+      },
+      "decoradora": {
+        "name": "Decoradora",
+        "desc": "Compra tres cosas para tu guarida."
+      }
+    }
   }
 }

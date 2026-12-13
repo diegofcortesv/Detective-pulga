@@ -151,7 +151,24 @@ export class PotionScene extends Phaser.Scene {
         const y = TUBE_BOTTOM - i * EIGHTH_H;
         this.marks.add(ptext(this, x0 + TUBE_W + 8, y, `${i}/8`, { color: i === toEighths(this.recipe.target) ? COLORS.gold : COLORS.pinkSoft, origin: [0, 0.5] }));
       }
+      this.marks.add(this.fractionBar(448, 186));
     }
+  }
+
+  /** Barra de fracción: 8 casillas, la meta en dorado y las tazas disponibles como barras debajo. */
+  private fractionBar(cx: number, y: number) {
+    const cell = 30;
+    const x0 = cx - cell * 4;
+    const goal = toEighths(this.recipe.target);
+    const g = this.add.graphics();
+    for (let i = 0; i < 8; i++) {
+      g.fillStyle(i < goal ? COLORS.gold : 0x2a1f4a, 1).fillRect(x0 + i * cell, y - 8, cell - 2, 16);
+      g.lineStyle(2, COLORS.ink, 1).strokeRect(x0 + i * cell, y - 8, cell - 2, 16);
+    }
+    // marcas de medios y cuartos sobre la barra
+    g.lineStyle(3, COLORS.cream, 1).lineBetween(x0 + 4 * cell - 1, y - 12, x0 + 4 * cell - 1, y + 12);
+    g.lineStyle(2, COLORS.cream, 0.7).lineBetween(x0 + 2 * cell - 1, y - 10, x0 + 2 * cell - 1, y + 10).lineBetween(x0 + 6 * cell - 1, y - 10, x0 + 6 * cell - 1, y + 10);
+    return g;
   }
 
   // ---------- Rondas ----------
@@ -259,7 +276,7 @@ export class PotionScene extends Phaser.Scene {
       this.sumText.setText('');
       return;
     }
-    this.sumText.setText(`${this.poured.map(fmt).join(' + ')} = ${fmt(this.level)}`);
+    this.sumText.setText(this.poured.length === 1 ? fmt(this.level) : `${this.poured.map(fmt).join(' + ')} = ${fmt(this.level)}`);
     if (this.sumText.width > 340) this.sumText.setScale(1);
     else this.sumText.setScale(2);
   }

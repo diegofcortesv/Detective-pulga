@@ -13,6 +13,9 @@ código. Con la versión completa se podrían reemplazar:
 | `vitrina` | 32x48 | Recepción | Vitrina con vidrio |
 | `ventana`, `cuadro`, `puerta`, `reloj`, `pc`, `lampara`, `planta` | varios, múltiplos de 16 | Recepción | Equivalentes del paquete; se dejaron los propios porque son pistas del caso |
 | `cama` | 48x32 | Guarida | Cama del paquete completo |
+| Mesa de pociones y probeta (código, `LabScene`, `PotionScene`) | mesa 208x30, probeta 74x240 | Laboratorio | Mesa de laboratorio y probeta del paquete completo |
+| Puerta con tres luces (código) | 80x110 | Laboratorio | Puerta del paquete con luces propias encima |
+| Corcho y tarjetas (código, `BoardScene`) | pantalla completa | Tablero | Tablero de corcho del paquete completo |
 
 Los personajes, retratos, íconos de inventario, portales, cristales y objetos de pista son arte original del
 proyecto y no se reemplazan.

@@ -17,6 +17,29 @@ Juego web de misterio, escape room y puzzles detectivescos en pixel art. Phaser 
 6. **Guarida**: se compran con cristales un peluche, una lámpara luna y un póster, y se ubican arrastrando.
 7. Todo el progreso se guarda en el navegador (`localStorage`, esquema versionado con migraciones).
 
+## Qué agrega el Hito 2
+
+El orden del caso queda: recepción, testigos, terminal, **laboratorio**, noche y **tablero**.
+
+1. **Paquete Modern Interiors (gratuito)** en recepción, pasillo, laboratorio y guarida: pisos, zócalos y muebles
+   recoloreados al estilo rosa y lila. La guarida tiene ahora diez objetos para comprar.
+2. **Laboratorio secreto** bajo el piano, al que se entra tras la terminal. Tiene una puerta con tres luces.
+3. **Puntería**: sombras con números tapan la mesa de pociones. Lumi lanza destellos a la sombra que se toque. Son
+   tres oleadas (múltiplos, tres productos seguidos y múltiplos más difíciles) con combo, multiplicador hasta x4 y
+   sacudida de pantalla. Un fallo solo reinicia el combo; tras dos fallos aparece la cuenta de k en k.
+4. **Pociones**: tazas de 1/2, 1/4 y 1/8 que se arrastran a una probeta graduada hasta la marca. Arriba se ve la
+   suma. Si se pasa de la probeta llena, burbujea y explota en chispas rosadas. Tras dos intentos aparecen los
+   octavos escritos y una barra de fracción. Cada poción enciende una luz de la puerta; con las tres se abre y
+   aparece el botón azul.
+5. **Tablero de detective**: cuatro preguntas alrededor de la foto de Puntadas. Las tarjetas de pistas se
+   arrastran a su pregunta y se unen con hilo rojo. Después se cuenta la teoría en voz alta: con HTTPS (o en
+   localhost) hay botones para grabar y escuchar; sin HTTPS esos botones no aparecen y se termina igual. La
+   grabación queda solo en la memoria del navegador y se borra al salir. Al final se recibe el fragmento 1 de 3.
+6. **Insignias**: once insignias de detective y hacker en el mapa. Se calculan desde el progreso guardado, y el
+   mapa avisa cuando hay una nueva.
+
+La dificultad de fracciones y de reglas numéricas se adapta igual que la de multiplicación y división.
+
 Para empezar de cero: Mapa > Ajustes > Borrar progreso (tocar dos veces).
 
 ## Requisitos
@@ -32,12 +55,13 @@ npm run dev       # abre http://localhost:5173
 ```
 
 Para probar en el celular dentro de la misma red: `npm run dev -- --host` y abre la IP que muestra Vite.
-El micrófono (fase 2) solo funciona con HTTPS.
+El micrófono del tablero solo funciona con HTTPS o en `localhost`; por IP de la red local el botón de grabar no
+aparece.
 
 ## Comprobaciones
 
 ```bash
-npm test          # Vitest: lógica pura (generadores, cifrados, guardado, diálogos)
+npm test          # Vitest: lógica pura (generadores, fracciones, reglas, tablero, insignias, guardado...)
 npm run lint      # ESLint
 npm run typecheck # TypeScript
 ```
@@ -68,10 +92,13 @@ nuevos (los nombres llevan hash).
 art/sprites/      personajes del mundo como matrices de paleta (JSON)
 art/portraits/    retratos 96x96 como capas de formas (JSON)
 art/props/        objetos y escenografía provisional (JSON)
-scripts/          build-sprites.ts: JSON -> atlas PNG en public/assets/gen/
-src/scenes/       escenas de Phaser (precarga, título, mapa, recepción, terminal César, linterna, guarida)
+scripts/          build-sprites.ts y build-interiors.ts: JSON y paquete -> atlas PNG en public/assets/gen/
+art/interiors.json recortes y recoloreado del paquete Modern Interiors
+src/scenes/       escenas de Phaser (mapa, recepción, terminal, laboratorio, puntería, pociones, linterna,
+                  tablero, insignias, guarida)
 src/scenes/art/   fondos provisionales dibujados por código
-src/systems/      diálogo, guardado, matemáticas, pistas, cifrado, reglas de la noche, audio, rutas
+src/systems/      diálogo, guardado, matemáticas (fracciones, reglas), pistas, cifrado, noche, tablero,
+                  insignias, audio, rutas
 src/ui/           componentes de interfaz
 src/data/         textos (strings.es.json), diálogos e ítems
 tests/            pruebas de Vitest

@@ -9,6 +9,7 @@ import { ptext } from '../ui/text';
 import { goTo, sparkle, twinkle } from '../ui/fx';
 import { SpeechBubble } from '../ui/SpeechBubble';
 import { skyTexture } from './art/backdrops';
+import { earnedBadges } from '../systems/badges';
 
 const PORTALS = [
   { id: 'hotel', frame: 'portal_hotel', x: 150, open: true },
@@ -51,8 +52,25 @@ export class MapScene extends Phaser.Scene {
 
     new CrystalCounter(this);
     new Button(this, 106, GAME_H - 34, t('map.den'), () => goTo(this, 'Den'), { icon: 'icon_casa', fill: COLORS.lilac });
+    const badgeBtn = new Button(this, GAME_W - 106, GAME_H - 34, t('map.badges'), () => goTo(this, 'Badges'), { icon: 'icon_medalla', fill: COLORS.gold, textColor: COLORS.ink });
+    this.announceBadges(badgeBtn);
     new Button(this, GAME_W - 34, 30, '', () => this.openSettings(), { icon: 'icon_engranaje', w: 52, fill: COLORS.cream });
     this.time.addEvent({ delay: 500, loop: true, callback: () => twinkle(this, Phaser.Math.Between(20, GAME_W - 20), Phaser.Math.Between(10, 120)) });
+  }
+
+  /** Insignias ganadas desde la última visita al mapa: brillo en el botón y aviso de Lumi. */
+  private announceBadges(btn: Button) {
+    const s = state();
+    const fresh = earnedBadges(s.data).filter((id) => !s.flag(`insignia_${id}`));
+    if (!fresh.length) return;
+    for (const id of fresh) s.setFlag(`insignia_${id}`);
+    s.save();
+    this.time.delayedCall(500, () => {
+      audio.success();
+      sparkle(this, btn.x, btn.y, 24);
+      this.tweens.add({ targets: btn, scale: 1.12, duration: 260, yoyo: true, repeat: 3 });
+      new SpeechBubble(this, t('badges.new'), { x: btn.x - 20, y: btn.y - 40 }, { voice: 'lumi' });
+    });
   }
 
   private tapPortal(p: (typeof PORTALS)[number], img: Phaser.GameObjects.Sprite) {
