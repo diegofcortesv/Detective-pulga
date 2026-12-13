@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { COLORS, GAME_W } from '../config';
 import { audio } from '../systems/audio';
 import { state } from '../systems/state';
+import { pinToScreen } from './pin';
 import { ptext } from './text';
 import { sparkle } from './fx';
 
@@ -20,7 +21,7 @@ export class CrystalCounter extends Phaser.GameObjects.Container {
     this.icon = scene.add.image(17, 15, 'props', 'cristal').setScale(2);
     this.label = ptext(scene, 34, 15, String(this.shown), { color: COLORS.pinkSoft, origin: [0, 0.5] });
     this.add([g, this.icon, this.label]);
-    this.setScrollFactor(0, 0, true).setDepth(9000);
+    pinToScreen(this).setDepth(9000);
     scene.add.existing(this);
   }
 
@@ -37,7 +38,7 @@ export class CrystalCounter extends Phaser.GameObjects.Container {
     const start = target - n;
     const shownCount = Math.min(n, 10);
     for (let i = 0; i < shownCount; i++) {
-      const c = this.scene.add.image(sx, sy, 'props', 'cristal').setScrollFactor(0).setDepth(9100).setScale(2);
+      const c = this.scene.add.image(sx, sy, 'props', 'cristal').setScrollFactor(0).setDepth(9700).setScale(2);
       const mx = sx + Phaser.Math.Between(-60, 60);
       const my = sy - Phaser.Math.Between(30, 80);
       const path = new Phaser.Curves.QuadraticBezier(new Phaser.Math.Vector2(sx, sy), new Phaser.Math.Vector2(mx, my), new Phaser.Math.Vector2(this.x + 17, this.y + 15));
@@ -67,7 +68,7 @@ export class CrystalCounter extends Phaser.GameObjects.Container {
     const count = Math.min(24, n * 3);
     for (let i = 0; i < count; i++) {
       const x = Phaser.Math.Between(40, GAME_W - 40);
-      const c = this.scene.add.image(x, -10, 'props', 'cristal').setScrollFactor(0).setDepth(9050).setScale(2);
+      const c = this.scene.add.image(x, -10, 'props', 'cristal').setScrollFactor(0).setDepth(9650).setScale(2);
       this.scene.tweens.add({
         targets: c,
         y: Phaser.Math.Between(150, 260),

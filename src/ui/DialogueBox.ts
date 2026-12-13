@@ -2,6 +2,8 @@ import Phaser from 'phaser';
 import { COLORS, GAME_H, GAME_W } from '../config';
 import { audio } from '../systems/audio';
 import type { Bubble, Choice } from '../systems/dialogue/types';
+import { SpeechBubble } from './SpeechBubble';
+import { pinToScreen } from './pin';
 import { ptext } from './text';
 
 export const NAMES: Record<string, string> = {
@@ -23,6 +25,8 @@ const PANEL_H = 104;
  * tocar para completar o avanzar, y fichas grandes de respuesta con ícono.
  */
 export class DialogueBox extends Phaser.GameObjects.Container {
+  static readonly OPENED = 'dialogue-opened';
+  static readonly CLOSED = 'dialogue-closed';
   private panel: Phaser.GameObjects.Graphics;
   private portrait: Phaser.GameObjects.Image;
   private frameG: Phaser.GameObjects.Graphics;
@@ -82,7 +86,7 @@ export class DialogueBox extends Phaser.GameObjects.Container {
     this.arrow = ptext(scene, 0, 0, '>', { color: COLORS.gold }).setAngle(90);
     this.add([this.blocker, this.panel, this.frameG, this.portrait, this.nameTag, this.bodyText, this.arrow]);
     scene.add.existing(this);
-    this.setScrollFactor(0, 0, true);
+    pinToScreen(this);
     scene.events.on(Phaser.Scenes.Events.UPDATE, this.onUpdate);
     this.once(Phaser.GameObjects.Events.DESTROY, () => scene.events.off(Phaser.Scenes.Events.UPDATE, this.onUpdate));
   }
@@ -92,6 +96,11 @@ export class DialogueBox extends Phaser.GameObjects.Container {
     const hasPortrait = who !== 'narrador';
     const g = this.panel;
     g.clear();
+    // Franja opaca de borde a borde: sin ella, lo que hay en el piso (la alfombra rosa y dorada) se asoma por
+    // los lados de la caja y parece un aviso escondido detrás.
+    g.fillStyle(COLORS.night, 0.35).fillRect(0, PANEL_Y - 14, GAME_W, 6);
+    g.fillStyle(COLORS.night, 0.7).fillRect(0, PANEL_Y - 8, GAME_W, 6);
+    g.fillStyle(COLORS.night, 1).fillRect(0, PANEL_Y - 2, GAME_W, GAME_H - PANEL_Y + 2);
     g.fillStyle(COLORS.ink, 0.6).fillRoundedRect(10, PANEL_Y + 4, GAME_W - 16, PANEL_H, 14);
     g.fillStyle(COLORS.ink, 1).fillRoundedRect(6, PANEL_Y - 2, GAME_W - 12, PANEL_H + 4, 16);
     g.fillStyle(0x3a2260, 1).fillRoundedRect(9, PANEL_Y + 1, GAME_W - 18, PANEL_H - 2, 13);
@@ -134,10 +143,15 @@ export class DialogueBox extends Phaser.GameObjects.Container {
     this.scene.tweens.killTweensOf(this);
     this.setVisible(true).setAlpha(0);
     this.scene.tweens.add({ targets: this, alpha: 1, duration: 120 });
+    // Lo que flota sobre el mundo (burbujas de Lumi) quedaría escondido detrás de la caja: se retira.
+    for (const o of [...this.scene.children.list]) if (o instanceof SpeechBubble) o.dismiss();
+    this.emit(DialogueBox.OPENED);
   }
 
   close() {
+    const was = this.showing;
     this.showing = false;
+    if (was) this.emit(DialogueBox.CLOSED);
     this.pressed = false;
     this.clearChips();
     this.scene.tweens.killTweensOf(this);
@@ -261,7 +275,7 @@ export class DialogueBox extends Phaser.GameObjects.Container {
         this.scene.tweens.add({ targets: chip, scale: 1, alpha: 1, duration: 160, delay: i * 50, ease: 'Back.easeOut' });
         this.chips.push(chip);
         this.add(chip);
-        chip.setScrollFactor(0, 0, true);
+        pinToScreen(chip);
       });
     });
   }

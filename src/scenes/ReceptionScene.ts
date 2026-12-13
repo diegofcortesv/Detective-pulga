@@ -145,6 +145,12 @@ export class ReceptionScene extends Phaser.Scene {
     // Interfaz
     this.box = new DialogueBox(this);
     this.inv = new InventoryBar(this);
+    // Mientras habla alguien, nada del mundo debe quedar a medias detrás de la caja.
+    this.box.on(DialogueBox.OPENED, () => {
+      this.hideBeam();
+      this.inv.setHidden(true);
+    });
+    this.box.on(DialogueBox.CLOSED, () => this.inv.setHidden(false));
     this.crystals = new CrystalCounter(this);
     new Button(this, GAME_W - 34, 30, '', () => this.leave(), { icon: 'icon_mapa', w: 52, fill: COLORS.cream, depth: 9100 }).setScrollFactor(0);
 

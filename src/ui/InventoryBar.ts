@@ -4,6 +4,7 @@ import { audio } from '../systems/audio';
 import { state } from '../systems/state';
 import { t } from '../systems/strings';
 import { Button } from './Button';
+import { pinToScreen } from './pin';
 import { ptext } from './text';
 import { sparkle } from './fx';
 
@@ -37,7 +38,7 @@ export class InventoryBar extends Phaser.GameObjects.Container {
 
   /** Fija toda la jerarquía a la pantalla: el toque de los hijos no debe sumar el desplazamiento de cámara. */
   private pin() {
-    this.setScrollFactor(0, 0, true);
+    pinToScreen(this);
   }
 
   /** Posición de pantalla de la pestaña (para que las pistas nuevas vuelen hacia ella). */
@@ -73,8 +74,8 @@ export class InventoryBar extends Phaser.GameObjects.Container {
         this.inspect(id);
       });
       this.bar.add(slot);
-      slot.setScrollFactor(0, 0, true);
     });
+    this.pin();
   }
 
   toggle(force?: boolean) {
@@ -97,8 +98,11 @@ export class InventoryBar extends Phaser.GameObjects.Container {
 
   /** Pista nueva: el ícono vuela desde (sx, sy) hasta la pestaña. */
   collect(id: string, sx: number, sy: number) {
-    const icon = this.scene.add.image(sx, sy, 'props', `item_${id}`).setScrollFactor(0).setDepth(9300).setScale(1);
-    const label = ptext(this.scene, sx, sy - 34, t('ui.newItem'), { color: COLORS.gold, origin: [0.5, 0.5], depth: 9300 }).setScrollFactor(0);
+    // Por encima de la caja de diálogo (profundidad 9500) y en la mitad de arriba, para que siempre se vea.
+    sy = Math.min(sy, 170);
+    sx = Phaser.Math.Clamp(sx, 60, GAME_W - 60);
+    const icon = this.scene.add.image(sx, sy, 'props', `item_${id}`).setScrollFactor(0).setDepth(9700).setScale(1);
+    const label = ptext(this.scene, sx, sy - 34, t('ui.newItem'), { scale: 2, color: COLORS.gold, origin: [0.5, 0.5], depth: 9700 }).setScrollFactor(0);
     audio.pickup();
     this.scene.tweens.add({ targets: icon, scale: 4, y: sy - 20, duration: 300, ease: 'Back.easeOut' });
     this.scene.tweens.add({
@@ -112,12 +116,12 @@ export class InventoryBar extends Phaser.GameObjects.Container {
       ease: 'Cubic.easeIn',
       onComplete: () => {
         icon.destroy();
-        sparkle(this.scene, this.tab.x, this.tab.y, 10).setScrollFactor(0).setDepth(9400);
+        sparkle(this.scene, this.tab.x, this.tab.y, 10).setScrollFactor(0).setDepth(9700);
         this.scene.tweens.add({ targets: this.tab, scale: { from: 1.3, to: 1 }, duration: 200 });
         this.refresh();
       },
     });
-    this.scene.tweens.add({ targets: label, alpha: 0, y: sy - 50, delay: 700, duration: 400, onComplete: () => label.destroy() });
+    this.scene.tweens.add({ targets: label, alpha: 0, y: sy - 50, delay: 1000, duration: 400, onComplete: () => label.destroy() });
   }
 
   /** Abre el inventario para elegir una evidencia. Resuelve con el id o null si se cierra. */
@@ -162,7 +166,8 @@ export class InventoryBar extends Phaser.GameObjects.Container {
       buttons.push(new Button(s, GAME_W / 2 - 80, 296, t('ui.present'), () => this.finishPresent(id), { icon: 'icon_acusar', fill: COLORS.gold }));
       buttons.push(new Button(s, GAME_W / 2 + 100, 296, t('ui.close'), () => this.closeModal(), { fill: COLORS.lilac }));
     } else buttons.push(new Button(s, GAME_W / 2, 296, t('ui.close'), () => this.closeModal(), { fill: COLORS.lilac }));
-    this.modal = s.add.container(0, 0, [shade, card, icon, name, desc, ...buttons]).setScrollFactor(0, 0, true).setDepth(9600);
+    this.modal = s.add.container(0, 0, [shade, card, icon, name, desc, ...buttons]).setDepth(9600);
+    pinToScreen(this.modal);
     this.modal.setAlpha(0);
     s.tweens.add({ targets: this.modal, alpha: 1, duration: 150 });
   }
