@@ -1,0 +1,108 @@
+{
+ "name": "teo",
+ "size": [
+  16,
+  32
+ ],
+ "palette": {
+  "k": "#2a1840",
+  "y": "#f2c95c",
+  "Y": "#c99a3a",
+  "G": "#3f8f5a",
+  "h": "#7a4a2a",
+  "s": "#f6cfa8",
+  "S": "#dca584",
+  "f": "#c9805a",
+  "g": "#5cb85c",
+  "j": "#3a8a46",
+  "a": "#9a6a40",
+  "A": "#6e4a2a",
+  "n": "#5a4a7a",
+  "N": "#3d3258",
+  "z": "#4a2e1e",
+  "o": "#a8405a"
+ },
+ "frames": {
+  "down_0": {
+   "rows": [
+    ".....kkkkkk.....",
+    "....kyyyyyyk....",
+    "....kyYyyYyk....",
+    "....kGGGGGGk....",
+    ".kkkyyyyyyyykkk.",
+    "kYyyyyyyyyyyyyYk",
+    ".kkkhhhhhhhhkkk.",
+    "...khsssssshk...",
+    "...kskssssksk...",
+    "...ksfssssfsk...",
+    "...kssoooossk...",
+    "....kSssssSk....",
+    ".....kksskk.....",
+    "...kggggggggk...",
+    "..kggaaaaaaggk..",
+    ".kjgaAaaaaAagjk.",
+    ".kjgaaaaaaaagjk.",
+    ".kjgaaAAAAaagjk.",
+    ".ksjaaaaaaaajsk.",
+    "..kaaaaaaaaaak..",
+    "..kAaaaaaaaaAk..",
+    "..kAAAAAAAAAAk..",
+    "...knnnnnnnnk...",
+    "...knnnkknnnk...",
+    "...knNnkknNnk...",
+    "...knnnkknnnk...",
+    "...knNnkknNnk...",
+    "...kzzzkkzzzk...",
+    "..kzzzzkkzzzzk..",
+    "..kzzzzkkzzzzk..",
+    "..kkkkkkkkkkkk..",
+    "................"
+   ]
+  },
+  "down_breathe": {
+   "base": "down_0",
+   "dropRow": 20,
+   "insertBlankAt": 0
+  },
+  "down_blink": {
+   "base": "down_0",
+   "patch": {
+    "8": "...kssssssssk..."
+   }
+  },
+  "down_tic": {
+   "base": "down_0",
+   "shiftX": {
+    "from": 0,
+    "to": 5,
+    "dx": 1
+   }
+  }
+ },
+ "anims": {
+  "idle": {
+   "frames": [
+    "down_0",
+    "down_0",
+    "down_breathe",
+    "down_breathe",
+    "down_0",
+    "down_blink",
+    "down_0",
+    "down_breathe"
+   ],
+   "fps": 4
+  },
+  "tic": {
+   "frames": [
+    "down_tic",
+    "down_0",
+    "down_tic",
+    "down_tic",
+    "down_0"
+   ],
+   "fps": 6,
+   "repeat": 0
+  }
+ }
+}

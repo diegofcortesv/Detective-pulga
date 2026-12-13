@@ -1,81 +1,422 @@
 {
-  "name": "pulguita",
-  "size": [
-    16,
-    32
-  ],
-  "palette": {
-    "k": "#2a1840",
-    "h": "#35285a",
-    "H": "#54428a",
-    "g": "#8a78c8",
-    "s": "#f6cfa8",
-    "S": "#dca584",
-    "r": "#f48fa6",
-    "o": "#c4566c",
-    "v": "#5b3fa0",
-    "w": "#ffffff",
-    "b": "#ff6fb5",
-    "B": "#cf4a92",
-    "y": "#ffb3da",
-    "m": "#43c6b0",
-    "M": "#2c8f82",
-    "l": "#b9a2f4",
-    "L": "#8f74d6",
-    "d": "#6a4fb0",
-    "f": "#ffd966",
-    "n": "#3b2a66",
-    "p": "#ff8fc6",
-    "P": "#d9609f"
+ "name": "pulguita",
+ "size": [
+  16,
+  32
+ ],
+ "palette": {
+  "k": "#2a1840",
+  "h": "#35285a",
+  "H": "#54428a",
+  "g": "#8a78c8",
+  "s": "#f6cfa8",
+  "S": "#dca584",
+  "r": "#f48fa6",
+  "o": "#c4566c",
+  "v": "#5b3fa0",
+  "w": "#ffffff",
+  "b": "#ff6fb5",
+  "B": "#cf4a92",
+  "y": "#ffb3da",
+  "m": "#43c6b0",
+  "M": "#2c8f82",
+  "l": "#b9a2f4",
+  "L": "#8f74d6",
+  "d": "#6a4fb0",
+  "f": "#ffd966",
+  "n": "#3b2a66",
+  "p": "#ff8fc6",
+  "P": "#d9609f",
+  "c": "#7df9d0",
+  "O": "#5a1d3a"
+ },
+ "frames": {
+  "down_0": {
+   "rows": [
+    "....kkkkk.kkkkk.",
+    "...khgHHhkbyBbyk",
+    "..khgHHHHhkbBkBk",
+    ".khhHHHHHHhhkbBk",
+    ".khHHHHHHHHHhkbk",
+    ".khHhssssssHhhkk",
+    ".khhsssssssshhk.",
+    ".khhskksskkshhk.",
+    ".khhsvwssvwshhk.",
+    ".khhsrssssrshhk.",
+    ".khhsssoossshhk.",
+    ".khhHksssskHhhk.",
+    "..khkMmssmMkhk..",
+    ".khhHlmssmlHhhk.",
+    "khhllllllllllhhk",
+    "khHLlllfflllLHhk",
+    "kllLllwwwwlllLlk",
+    "kllLllbwkwlllLlk",
+    "kllLlllwwllllLlk",
+    "kllLlllllllllLlk",
+    "kddllllllllllddk",
+    "ksslLLLLLLLLlssk",
+    "kddddddddddddddk",
+    "....knnkknnk....",
+    "....knnkknnk....",
+    "....knnkknnk....",
+    "....kwwkkwwk....",
+    "...kpppkkpppk...",
+    "..kppppkkppppk..",
+    "..kPPPPkkPPPPk..",
+    "..kkkkkkkkkkkk..",
+    "................"
+   ]
   },
-  "frames": {
-    "idle_0": {
-      "rows": [
-        "....kkkkk.kkkkk.",
-        "...khgHHhkbyBbyk",
-        "..khgHHHHhkbBkBk",
-        ".khhHHHHHHhhkbBk",
-        ".khHHHHHHHHHhkbk",
-        ".khHhssssssHhhkk",
-        ".khhsssssssshhk.",
-        ".khhskksskkshhk.",
-        ".khhsvwssvwshhk.",
-        ".khhsrssssrshhk.",
-        ".khhsssoossshhk.",
-        ".khhHksssskHhhk.",
-        "..khkMmssmMkhk..",
-        ".khhHlmssmlHhhk.",
-        "khhllllllllllhhk",
-        "khHLlllfflllLHhk",
-        "kllLllwwwwlllLlk",
-        "kllLllbwkwlllLlk",
-        "kllLlllwwllllLlk",
-        "kllLlllllllllLlk",
-        "kddllllllllllddk",
-        "ksslLLLLLLLLlssk",
-        "kddddddddddddddk",
-        "....knnkknnk....",
-        "....knnkknnk....",
-        "....knnkknnk....",
-        "....kwwkkwwk....",
-        "...kpppkkpppk...",
-        "..kppppkkppppk..",
-        "..kPPPPkkPPPPk..",
-        "..kkkkkkkkkkkk..",
-        "................"
-      ]
-    },
-    "idle_blink": {
-      "base": "idle_0",
-      "patch": {
-        "7": ".khhsssssssshhk.",
-        "8": ".khhskksskkshhk."
-      }
-    },
-    "idle_breathe": {
-      "base": "idle_0",
-      "dropRow": 22,
-      "insertBlankAt": 0
+  "down_blink": {
+   "base": "down_0",
+   "patch": {
+    "7": ".khhsssssssshhk.",
+    "8": ".khhskksskkshhk."
+   }
+  },
+  "down_breathe": {
+   "base": "down_0",
+   "dropRow": 22,
+   "insertBlankAt": 0
+  },
+  "down_walk_a": {
+   "base": "down_0",
+   "patch": {
+    "23": "....knnkknnk....",
+    "24": "....knnkknnk....",
+    "25": "....kwwkknnk....",
+    "26": "...kpppkkwwk....",
+    "27": "..kppppkkpppk...",
+    "28": "..kPPPPkkppppk..",
+    "29": "..kkkkkkkPPPPk..",
+    "30": ".........kkkkkk.",
+    "31": "................"
+   },
+   "dropRow": 22,
+   "insertBlankAt": 0
+  },
+  "down_walk_b": {
+   "base": "down_walk_a",
+   "flipRows": [
+    23,
+    31
+   ]
+  },
+  "up_0": {
+   "base": "down_0",
+   "patch": {
+    "5": ".khHHhHHhHHHhhkk",
+    "6": ".khhHHhHHhHHhhk.",
+    "7": ".khhHhhHhhHhhhk.",
+    "8": ".khhhhHhhhhHhhk.",
+    "9": ".khhHhhhhHhhhhk.",
+    "10": ".khhhhhhhhhhhhk.",
+    "11": ".khhhhhhhhhhhhk.",
+    "12": "..khhhhhhhhhhk..",
+    "13": ".khhhlMhhMlhhhk.",
+    "14": "klLhhhhhhhhhhLlk",
+    "15": "kllLhhhhhhhhLllk",
+    "16": "kllLlhhhhhhlLllk",
+    "17": "kllLllhhhhllLllk",
+    "18": "kllLlllhhlllLllk"
+   },
+   "flipRows": [
+    0,
+    5
+   ]
+  },
+  "up_breathe": {
+   "base": "up_0",
+   "dropRow": 22,
+   "insertBlankAt": 0
+  },
+  "up_walk_a": {
+   "base": "up_0",
+   "patch": {
+    "23": "....knnkknnk....",
+    "24": "....knnkknnk....",
+    "25": "....kwwkknnk....",
+    "26": "...kpppkkwwk....",
+    "27": "..kppppkkpppk...",
+    "28": "..kPPPPkkppppk..",
+    "29": "..kkkkkkkPPPPk..",
+    "30": ".........kkkkkk.",
+    "31": "................"
+   },
+   "dropRow": 22,
+   "insertBlankAt": 0
+  },
+  "up_walk_b": {
+   "base": "up_walk_a",
+   "flipRows": [
+    23,
+    31
+   ]
+  },
+  "right_0": {
+   "rows": [
+    "....kkkkkkk.....",
+    ".kk.khhHHHhk....",
+    "kbykhhHHHHHHk...",
+    "kBbkhHHHHHHHhk..",
+    ".kkhhHHHHHhhHhk.",
+    "..khHhhhhHhsssk.",
+    "..khhhhhhhsssssk",
+    "..khhHhhhhskkssk",
+    "..khhhhhhhsvwssk",
+    "..khhhhhhhsrsssk",
+    "..khhhhhhhssssok",
+    "..khhhHhhhksssk.",
+    "..khhhhhkMssk...",
+    "..khhhhhlmmlk...",
+    "..khhhhllllllk..",
+    "..khhhLlllllllk.",
+    "..khhLllllLlllk.",
+    "..kkhLllllLlllk.",
+    "...kLllllLLlllk.",
+    "...kLllllllLdlk.",
+    "...kLllllllsslk.",
+    "...kLLLLLLLLLLk.",
+    "...kddddddddddk.",
+    ".....knnnnk.....",
+    ".....knnnnk.....",
+    ".....knnnnk.....",
+    ".....kwwwwk.....",
+    ".....kppppppk...",
+    ".....kppppppk...",
+    ".....kPPPPPPk...",
+    ".....kkkkkkkk...",
+    "................"
+   ]
+  },
+  "right_blink": {
+   "base": "right_0",
+   "patch": {
+    "7": "..khhHhhhhsssssk",
+    "8": "..khhhhhhhskkssk"
+   }
+  },
+  "right_breathe": {
+   "base": "right_0",
+   "dropRow": 22,
+   "insertBlankAt": 0
+  },
+  "right_walk_a": {
+   "base": "right_0",
+   "patch": {
+    "23": ".....knnnnk.....",
+    "24": "....knnkknnk....",
+    "25": "...knnk..knnk...",
+    "26": "...knnk..knnk...",
+    "27": "..kwwk....kwwk..",
+    "28": ".kpppk....kppppk",
+    "29": ".kPPPk....kPPPPk",
+    "30": ".kkkkk....kkkkkk",
+    "31": "................"
+   },
+   "dropRow": 22,
+   "insertBlankAt": 0
+  },
+  "left_0": {
+   "base": "right_0",
+   "flipX": true
+  },
+  "left_blink": {
+   "base": "right_blink",
+   "flipX": true
+  },
+  "left_breathe": {
+   "base": "right_breathe",
+   "flipX": true
+  },
+  "left_walk_a": {
+   "base": "right_walk_a",
+   "flipX": true
+  },
+  "interact_0": {
+   "base": "down_0",
+   "stamp": [
+    {
+     "x": 4,
+     "y": 16,
+     "rows": [
+      "kkkkkkkk",
+      "kcccccck",
+      "kcmccwck",
+      "kcccccck",
+      "skkkkkks"
+     ]
     }
+   ]
+  },
+  "interact_1": {
+   "base": "interact_0",
+   "stamp": [
+    {
+     "x": 5,
+     "y": 18,
+     "rows": [
+      "cwcmcc"
+     ]
+    }
+   ]
+  },
+  "surprise_0": {
+   "base": "down_0",
+   "patch": {
+    "6": ".khhskksskkshhk.",
+    "7": ".khhswwsswwshhk.",
+    "8": ".khhsvwssvwshhk.",
+    "10": ".khhsssOOssshhk."
+   }
+  },
+  "celebrate_0": {
+   "base": "down_0",
+   "patch": {
+    "7": ".khhsssssssshhk.",
+    "8": ".khhskksskkshhk.",
+    "10": ".khhsssOOssshhk.",
+    "20": "kllllllllllllllk",
+    "21": "kllLLLLLLLLLLllk"
+   },
+   "stamp": [
+    {
+     "x": 0,
+     "y": 7,
+     "rows": [
+      "k..............k",
+      "s..............s",
+      "k..............k",
+      "l..............l",
+      "l..............l",
+      "lk............kl",
+      "Ll............lL"
+     ]
+    }
+   ]
+  },
+  "celebrate_1": {
+   "base": "down_0",
+   "patch": {
+    "7": ".khhsssssssshhk.",
+    "8": ".khhskksskkshhk.",
+    "10": ".khhsssOOssshhk.",
+    "20": "kllllllllllllllk",
+    "21": "kllLLLLLLLLLLllk"
+   },
+   "stamp": [
+    {
+     "x": 0,
+     "y": 9,
+     "rows": [
+      "k..............k",
+      "s..............s",
+      "k..............k",
+      "l..............l",
+      "lk............kl",
+      "Ll............lL"
+     ]
+    }
+   ]
   }
+ },
+ "anims": {
+  "idle_down": {
+   "frames": [
+    "down_0",
+    "down_0",
+    "down_breathe",
+    "down_breathe",
+    "down_0",
+    "down_0",
+    "down_blink",
+    "down_0"
+   ],
+   "fps": 4
+  },
+  "idle_up": {
+   "frames": [
+    "up_0",
+    "up_0",
+    "up_breathe",
+    "up_breathe"
+   ],
+   "fps": 3
+  },
+  "idle_right": {
+   "frames": [
+    "right_0",
+    "right_0",
+    "right_breathe",
+    "right_breathe",
+    "right_0",
+    "right_blink"
+   ],
+   "fps": 4
+  },
+  "idle_left": {
+   "frames": [
+    "left_0",
+    "left_0",
+    "left_breathe",
+    "left_breathe",
+    "left_0",
+    "left_blink"
+   ],
+   "fps": 4
+  },
+  "walk_down": {
+   "frames": [
+    "down_walk_a",
+    "down_0",
+    "down_walk_b",
+    "down_0"
+   ],
+   "fps": 8
+  },
+  "walk_up": {
+   "frames": [
+    "up_walk_a",
+    "up_0",
+    "up_walk_b",
+    "up_0"
+   ],
+   "fps": 8
+  },
+  "walk_right": {
+   "frames": [
+    "right_walk_a",
+    "right_0"
+   ],
+   "fps": 7
+  },
+  "walk_left": {
+   "frames": [
+    "left_walk_a",
+    "left_0"
+   ],
+   "fps": 7
+  },
+  "interact": {
+   "frames": [
+    "interact_0",
+    "interact_1"
+   ],
+   "fps": 4
+  },
+  "surprise": {
+   "frames": [
+    "surprise_0"
+   ],
+   "fps": 1,
+   "repeat": 0
+  },
+  "celebrate": {
+   "frames": [
+    "celebrate_0",
+    "celebrate_1"
+   ],
+   "fps": 6
+  }
+ }
 }

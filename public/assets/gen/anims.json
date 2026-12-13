@@ -1,0 +1,356 @@
+[
+ {
+  "key": "bruno_idle",
+  "atlas": "chars",
+  "frames": [
+   "bruno/down_0",
+   "bruno/down_0",
+   "bruno/down_breathe",
+   "bruno/down_breathe",
+   "bruno/down_0",
+   "bruno/down_blink",
+   "bruno/down_0",
+   "bruno/down_breathe"
+  ],
+  "fps": 4,
+  "repeat": -1
+ },
+ {
+  "key": "bruno_tic",
+  "atlas": "chars",
+  "frames": [
+   "bruno/down_tic",
+   "bruno/down_0",
+   "bruno/down_tic",
+   "bruno/down_tic",
+   "bruno/down_0"
+  ],
+  "fps": 6,
+  "repeat": 0
+ },
+ {
+  "key": "lumi_idle_right",
+  "atlas": "chars",
+  "frames": [
+   "lumi/right_0",
+   "lumi/right_0",
+   "lumi/right_bob",
+   "lumi/right_bob",
+   "lumi/right_0",
+   "lumi/right_blink"
+  ],
+  "fps": 4,
+  "repeat": -1
+ },
+ {
+  "key": "lumi_walk_right",
+  "atlas": "chars",
+  "frames": [
+   "lumi/right_hop",
+   "lumi/right_0"
+  ],
+  "fps": 8,
+  "repeat": -1
+ },
+ {
+  "key": "lumi_glow_right",
+  "atlas": "chars",
+  "frames": [
+   "lumi/right_glow",
+   "lumi/right_0",
+   "lumi/right_glow",
+   "lumi/right_bob"
+  ],
+  "fps": 6,
+  "repeat": -1
+ },
+ {
+  "key": "lumi_talk_right",
+  "atlas": "chars",
+  "frames": [
+   "lumi/right_talk",
+   "lumi/right_0"
+  ],
+  "fps": 8,
+  "repeat": -1
+ },
+ {
+  "key": "lumi_idle_left",
+  "atlas": "chars",
+  "frames": [
+   "lumi/left_0",
+   "lumi/left_0",
+   "lumi/left_bob",
+   "lumi/left_bob",
+   "lumi/left_0",
+   "lumi/left_blink"
+  ],
+  "fps": 4,
+  "repeat": -1
+ },
+ {
+  "key": "lumi_walk_left",
+  "atlas": "chars",
+  "frames": [
+   "lumi/left_hop",
+   "lumi/left_0"
+  ],
+  "fps": 8,
+  "repeat": -1
+ },
+ {
+  "key": "lumi_glow_left",
+  "atlas": "chars",
+  "frames": [
+   "lumi/left_glow",
+   "lumi/left_0",
+   "lumi/left_glow",
+   "lumi/left_bob"
+  ],
+  "fps": 6,
+  "repeat": -1
+ },
+ {
+  "key": "lumi_talk_left",
+  "atlas": "chars",
+  "frames": [
+   "lumi/left_talk",
+   "lumi/left_0"
+  ],
+  "fps": 8,
+  "repeat": -1
+ },
+ {
+  "key": "nora_idle",
+  "atlas": "chars",
+  "frames": [
+   "nora/down_0",
+   "nora/down_0",
+   "nora/down_breathe",
+   "nora/down_breathe",
+   "nora/down_0",
+   "nora/down_blink",
+   "nora/down_0",
+   "nora/down_breathe"
+  ],
+  "fps": 4,
+  "repeat": -1
+ },
+ {
+  "key": "nora_tic",
+  "atlas": "chars",
+  "frames": [
+   "nora/down_tic",
+   "nora/down_0",
+   "nora/down_tic",
+   "nora/down_tic",
+   "nora/down_0"
+  ],
+  "fps": 6,
+  "repeat": 0
+ },
+ {
+  "key": "pulguita_idle_down",
+  "atlas": "chars",
+  "frames": [
+   "pulguita/down_0",
+   "pulguita/down_0",
+   "pulguita/down_breathe",
+   "pulguita/down_breathe",
+   "pulguita/down_0",
+   "pulguita/down_0",
+   "pulguita/down_blink",
+   "pulguita/down_0"
+  ],
+  "fps": 4,
+  "repeat": -1
+ },
+ {
+  "key": "pulguita_idle_up",
+  "atlas": "chars",
+  "frames": [
+   "pulguita/up_0",
+   "pulguita/up_0",
+   "pulguita/up_breathe",
+   "pulguita/up_breathe"
+  ],
+  "fps": 3,
+  "repeat": -1
+ },
+ {
+  "key": "pulguita_idle_right",
+  "atlas": "chars",
+  "frames": [
+   "pulguita/right_0",
+   "pulguita/right_0",
+   "pulguita/right_breathe",
+   "pulguita/right_breathe",
+   "pulguita/right_0",
+   "pulguita/right_blink"
+  ],
+  "fps": 4,
+  "repeat": -1
+ },
+ {
+  "key": "pulguita_idle_left",
+  "atlas": "chars",
+  "frames": [
+   "pulguita/left_0",
+   "pulguita/left_0",
+   "pulguita/left_breathe",
+   "pulguita/left_breathe",
+   "pulguita/left_0",
+   "pulguita/left_blink"
+  ],
+  "fps": 4,
+  "repeat": -1
+ },
+ {
+  "key": "pulguita_walk_down",
+  "atlas": "chars",
+  "frames": [
+   "pulguita/down_walk_a",
+   "pulguita/down_0",
+   "pulguita/down_walk_b",
+   "pulguita/down_0"
+  ],
+  "fps": 8,
+  "repeat": -1
+ },
+ {
+  "key": "pulguita_walk_up",
+  "atlas": "chars",
+  "frames": [
+   "pulguita/up_walk_a",
+   "pulguita/up_0",
+   "pulguita/up_walk_b",
+   "pulguita/up_0"
+  ],
+  "fps": 8,
+  "repeat": -1
+ },
+ {
+  "key": "pulguita_walk_right",
+  "atlas": "chars",
+  "frames": [
+   "pulguita/right_walk_a",
+   "pulguita/right_0"
+  ],
+  "fps": 7,
+  "repeat": -1
+ },
+ {
+  "key": "pulguita_walk_left",
+  "atlas": "chars",
+  "frames": [
+   "pulguita/left_walk_a",
+   "pulguita/left_0"
+  ],
+  "fps": 7,
+  "repeat": -1
+ },
+ {
+  "key": "pulguita_interact",
+  "atlas": "chars",
+  "frames": [
+   "pulguita/interact_0",
+   "pulguita/interact_1"
+  ],
+  "fps": 4,
+  "repeat": -1
+ },
+ {
+  "key": "pulguita_surprise",
+  "atlas": "chars",
+  "frames": [
+   "pulguita/surprise_0"
+  ],
+  "fps": 1,
+  "repeat": 0
+ },
+ {
+  "key": "pulguita_celebrate",
+  "atlas": "chars",
+  "frames": [
+   "pulguita/celebrate_0",
+   "pulguita/celebrate_1"
+  ],
+  "fps": 6,
+  "repeat": -1
+ },
+ {
+  "key": "puntadas_idle",
+  "atlas": "chars",
+  "frames": [
+   "puntadas/down_0",
+   "puntadas/down_0",
+   "puntadas/down_0",
+   "puntadas/down_tilt",
+   "puntadas/down_tilt",
+   "puntadas/down_0"
+  ],
+  "fps": 2,
+  "repeat": -1
+ },
+ {
+  "key": "puntadas_laugh",
+  "atlas": "chars",
+  "frames": [
+   "puntadas/down_laugh",
+   "puntadas/down_0",
+   "puntadas/down_laugh",
+   "puntadas/down_tilt"
+  ],
+  "fps": 8,
+  "repeat": -1
+ },
+ {
+  "key": "puntadas_glow",
+  "atlas": "chars",
+  "frames": [
+   "puntadas/down_glow",
+   "puntadas/down_0"
+  ],
+  "fps": 6,
+  "repeat": -1
+ },
+ {
+  "key": "puntadas_walk",
+  "atlas": "chars",
+  "frames": [
+   "puntadas/down_walk_b",
+   "puntadas/down_0"
+  ],
+  "fps": 6,
+  "repeat": -1
+ },
+ {
+  "key": "teo_idle",
+  "atlas": "chars",
+  "frames": [
+   "teo/down_0",
+   "teo/down_0",
+   "teo/down_breathe",
+   "teo/down_breathe",
+   "teo/down_0",
+   "teo/down_blink",
+   "teo/down_0",
+   "teo/down_breathe"
+  ],
+  "fps": 4,
+  "repeat": -1
+ },
+ {
+  "key": "teo_tic",
+  "atlas": "chars",
+  "frames": [
+   "teo/down_tic",
+   "teo/down_0",
+   "teo/down_tic",
+   "teo/down_tic",
+   "teo/down_0"
+  ],
+  "fps": 6,
+  "repeat": 0
+ }
+]

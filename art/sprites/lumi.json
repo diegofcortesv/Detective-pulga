@@ -1,46 +1,171 @@
 {
-  "name": "lumi",
-  "size": [16, 16],
-  "palette": {
-    "k": "#2a1840",
-    "w": "#fdf3ff",
-    "W": "#dccaf4",
-    "V": "#a893d8",
-    "b": "#ff6fb5",
-    "B": "#cf4a92",
-    "y": "#ffb3da",
-    "f": "#ffd966",
-    "F": "#e0a63a",
-    "e": "#5b3fa0",
-    "h": "#7a5cc0",
-    "r": "#f48fa6"
+ "name": "lumi",
+ "size": [
+  16,
+  16
+ ],
+ "palette": {
+  "k": "#2a1840",
+  "w": "#fdf3ff",
+  "W": "#dccaf4",
+  "V": "#a893d8",
+  "b": "#ff6fb5",
+  "B": "#cf4a92",
+  "y": "#ffb3da",
+  "f": "#ffd966",
+  "F": "#e0a63a",
+  "e": "#5b3fa0",
+  "h": "#7a5cc0",
+  "r": "#f48fa6",
+  "Y": "#fff6c8"
+ },
+ "frames": {
+  "right_0": {
+   "rows": [
+    "...........f....",
+    "...........f....",
+    "..........kFk...",
+    "........kbbwwwk.",
+    ".......kbyBwwwwk",
+    ".......kbBwwewwk",
+    ".bb....kbwwrwwwk",
+    "bbBkkkkkkwwwwwk.",
+    ".bBkwwwwwwwwwWk.",
+    "..BkwwwwwwwwwWk.",
+    "...kWwwwwwwwWWk.",
+    "...kVWWWWWWWVVk.",
+    "...kwkkwk.kwkkwk",
+    "...kwkkwk.kwkkwk",
+    "...khkkhk.khkkhk",
+    "...kkkkkk.kkkkkk"
+   ]
   },
-  "frames": {
-    "idle_0": {
-      "rows": [
-        "...........f....",
-        "...........f....",
-        "..........kFk...",
-        "........kbbwwwk.",
-        ".......kbyBwwwwk",
-        ".......kbBwwewwk",
-        ".bb....kbwwrwwwk",
-        "bbBkkkkkkwwwwwk.",
-        ".bBkwwwwwwwwwWk.",
-        "..BkwwwwwwwwwWk.",
-        "...kWwwwwwwwWWk.",
-        "...kVWWWWWWWVVk.",
-        "...kwkkwk.kwkkwk",
-        "...kwkkwk.kwkkwk",
-        "...khkkhk.khkkhk",
-        "...kkkkkk.kkkkkk"
-      ]
-    },
-    "idle_blink": {
-      "base": "idle_0",
-      "patch": {
-        "5": ".......kbBwwkwwk"
-      }
-    }
+  "right_blink": {
+   "base": "right_0",
+   "patch": {
+    "5": ".......kbBwwkwwk"
+   }
+  },
+  "right_bob": {
+   "base": "right_0",
+   "shiftY": 1
+  },
+  "right_hop": {
+   "base": "right_0",
+   "patch": {
+    "12": "...kwk..kwk.kwk.",
+    "13": "..kwk....kwkkwk.",
+    "14": "..khk....khkkhk.",
+    "15": "..kkk....kkkkkk."
+   }
+  },
+  "right_glow": {
+   "base": "right_0",
+   "patch": {
+    "0": "..........YfY...",
+    "1": "..........fYf...",
+    "2": ".........yYFYy.."
+   }
+  },
+  "right_talk": {
+   "base": "right_0",
+   "patch": {
+    "6": ".bb....kbwwrwwkk"
+   }
+  },
+  "left_0": {
+   "base": "right_0",
+   "flipX": true
+  },
+  "left_blink": {
+   "base": "right_blink",
+   "flipX": true
+  },
+  "left_bob": {
+   "base": "right_bob",
+   "flipX": true
+  },
+  "left_hop": {
+   "base": "right_hop",
+   "flipX": true
+  },
+  "left_glow": {
+   "base": "right_glow",
+   "flipX": true
+  },
+  "left_talk": {
+   "base": "right_talk",
+   "flipX": true
   }
+ },
+ "anims": {
+  "idle_right": {
+   "frames": [
+    "right_0",
+    "right_0",
+    "right_bob",
+    "right_bob",
+    "right_0",
+    "right_blink"
+   ],
+   "fps": 4
+  },
+  "walk_right": {
+   "frames": [
+    "right_hop",
+    "right_0"
+   ],
+   "fps": 8
+  },
+  "glow_right": {
+   "frames": [
+    "right_glow",
+    "right_0",
+    "right_glow",
+    "right_bob"
+   ],
+   "fps": 6
+  },
+  "talk_right": {
+   "frames": [
+    "right_talk",
+    "right_0"
+   ],
+   "fps": 8
+  },
+  "idle_left": {
+   "frames": [
+    "left_0",
+    "left_0",
+    "left_bob",
+    "left_bob",
+    "left_0",
+    "left_blink"
+   ],
+   "fps": 4
+  },
+  "walk_left": {
+   "frames": [
+    "left_hop",
+    "left_0"
+   ],
+   "fps": 8
+  },
+  "glow_left": {
+   "frames": [
+    "left_glow",
+    "left_0",
+    "left_glow",
+    "left_bob"
+   ],
+   "fps": 6
+  },
+  "talk_left": {
+   "frames": [
+    "left_talk",
+    "left_0"
+   ],
+   "fps": 8
+  }
+ }
 }

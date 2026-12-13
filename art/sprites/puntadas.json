@@ -1,75 +1,148 @@
 {
-  "name": "puntadas",
-  "size": [
-    16,
-    32
-  ],
-  "palette": {
-    "k": "#2a1840",
-    "n": "#e0525f",
-    "m": "#a82a3e",
-    "M": "#6a1830",
-    "s": "#f0d4b0",
-    "S": "#cfa27e",
-    "u": "#3fb8e8",
-    "U": "#1f7fb0",
-    "g": "#ffd34a",
-    "G": "#c99a1c",
-    "w": "#ffffff",
-    "r": "#e0486a",
-    "x": "#8a3a3a",
-    "p": "#f06fa8",
-    "P": "#c04784",
-    "q": "#43c6b0",
-    "Q": "#2c8f82",
-    "y": "#ffd34a",
-    "l": "#b69cf0",
-    "t": "#5a3a2a"
+ "name": "puntadas",
+ "size": [
+  16,
+  32
+ ],
+ "palette": {
+  "k": "#2a1840",
+  "n": "#e0525f",
+  "m": "#a82a3e",
+  "M": "#6a1830",
+  "s": "#f0d4b0",
+  "S": "#cfa27e",
+  "u": "#3fb8e8",
+  "U": "#1f7fb0",
+  "g": "#ffd34a",
+  "G": "#c99a1c",
+  "w": "#ffffff",
+  "r": "#e0486a",
+  "x": "#8a3a3a",
+  "p": "#f06fa8",
+  "P": "#c04784",
+  "q": "#43c6b0",
+  "Q": "#2c8f82",
+  "y": "#ffd34a",
+  "l": "#b69cf0",
+  "t": "#5a3a2a",
+  "K": "#120a1e",
+  "Z": "#fff1a8",
+  "C": "#b8f0ff"
+ },
+ "frames": {
+  "down_0": {
+   "rows": [
+    "................",
+    "................",
+    "................",
+    "................",
+    "..n...nn..n..n..",
+    ".nmn.nmmnnmn.mn.",
+    ".kmmkmmmmmmkmmk.",
+    "kmMmmmmmmmmmmMmk",
+    "kmmmmssssssmmmmk",
+    "kmmsssssssssmmk.",
+    "kmssuwssgwssmk..",
+    "kmssuUssgGssmk..",
+    "kmsrssssssrsmk..",
+    "kmssxsxsxsssmk..",
+    "kmsssxsxsxssmk..",
+    ".kmmssssssmmk...",
+    "..kkkSSSSkkk....",
+    "..kpppppqqqqk...",
+    ".ksppppPqqqQsk..",
+    ".ksppyyPqqQQsk..",
+    ".kspppyyqqQQsk..",
+    "..kppppPPqqQk...",
+    "..kpllllllqqk...",
+    "..kPllllllPQk...",
+    "..kkkkkkkkkkk...",
+    "...krkwkrkwk....",
+    "...krkwkrkwk....",
+    "...kwkrkwkrk....",
+    "...kwkrkwkrk....",
+    "...krkwkrkwk....",
+    "..kMMkk.kMMk....",
+    "..kkkk..kkkk...."
+   ]
   },
-  "frames": {
-    "idle_0": {
-      "rows": [
-        "................",
-        "................",
-        "................",
-        "................",
-        "..n...nn..n..n..",
-        ".nmn.nmmnnmn.mn.",
-        ".kmmkmmmmmmkmmk.",
-        "kmMmmmmmmmmmmMmk",
-        "kmmmmssssssmmmmk",
-        "kmmsssssssssmmk.",
-        "kmssuwssgwssmk..",
-        "kmssuUssgGssmk..",
-        "kmsrssssssrsmk..",
-        "kmssxsxsxsssmk..",
-        "kmsssxsxsxssmk..",
-        ".kmmssssssmmk...",
-        "..kkkSSSSkkk....",
-        "..kpppppqqqqk...",
-        ".ksppppPqqqQsk..",
-        ".ksppyyPqqQQsk..",
-        ".kspppyyqqQQsk..",
-        "..kppppPPqqQk...",
-        "..kpllllllqqk...",
-        "..kPllllllPQk...",
-        "..kkkkkkkkkkk...",
-        "...krkwkrkwk....",
-        "...krkwkrkwk....",
-        "...kwkrkwkrk....",
-        "...kwkrkwkrk....",
-        "...krkwkrkwk....",
-        "..kMMkk.kMMk....",
-        "..kkkk..kkkk...."
-      ]
-    },
-    "idle_tilt": {
-      "base": "idle_0",
-      "shiftX": {
-        "from": 0,
-        "to": 15,
-        "dx": 1
-      }
-    }
+  "down_tilt": {
+   "base": "down_0",
+   "shiftX": {
+    "from": 0,
+    "to": 15,
+    "dx": 1
+   }
+  },
+  "down_laugh": {
+   "base": "down_0",
+   "patch": {
+    "14": "kmssxKxKxKssmk.."
+   },
+   "shiftX": {
+    "from": 0,
+    "to": 15,
+    "dx": 1
+   }
+  },
+  "down_glow": {
+   "base": "down_0",
+   "patch": {
+    "10": "kmssCwssZwssmk..",
+    "11": "kmssCCssZZssmk.."
+   }
+  },
+  "down_walk_a": {
+   "base": "down_0",
+   "patch": {
+    "30": "..kMMk...kMMk...",
+    "31": "..kkkk...kkkk..."
+   },
+   "shiftX": {
+    "from": 0,
+    "to": 29,
+    "dx": 0
+   }
+  },
+  "down_walk_b": {
+   "base": "down_0",
+   "shiftY": -1
   }
+ },
+ "anims": {
+  "idle": {
+   "frames": [
+    "down_0",
+    "down_0",
+    "down_0",
+    "down_tilt",
+    "down_tilt",
+    "down_0"
+   ],
+   "fps": 2
+  },
+  "laugh": {
+   "frames": [
+    "down_laugh",
+    "down_0",
+    "down_laugh",
+    "down_tilt"
+   ],
+   "fps": 8
+  },
+  "glow": {
+   "frames": [
+    "down_glow",
+    "down_0"
+   ],
+   "fps": 6
+  },
+  "walk": {
+   "frames": [
+    "down_walk_b",
+    "down_0"
+   ],
+   "fps": 6
+  }
+ }
 }

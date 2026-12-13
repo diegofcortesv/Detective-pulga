@@ -89,7 +89,12 @@ export function faceShapes(rig: Rig, expr: Expression, mouthFrame: MouthFrame, b
       out.push(['line', cx - d - 1, cy - d - 1, cx + d - 1, cy + d - 1, hole]);
       out.push(['line', cx + d - 1, cy - d - 1, cx - d - 1, cy + d - 1, hole]);
       if (expr === 'asustada') out.push(['arc', cx - 0.5, cy - 0.5, rx + 2, ry + 2, 200, 340, rig.lash]);
-      if (expr === 'sospechosa') out.push(['line', cx - rx, cy - ry + 1, cx + rx, cy - ry + 3 * -i - (i ? -3 : 0), rig.lash, { w: 2 }]);
+      if (expr === 'sospechosa') {
+        // "ceja" cosida inclinada: el extremo interior baja
+        const [yOut, yIn] = [cy - ry - 3, cy - ry];
+        out.push(i === 0 ? ['line', cx - rx, yOut, cx + rx, yIn, rig.lash, { w: 2 }] : ['line', cx - rx, yIn, cx + rx, yOut, rig.lash, { w: 2 }]);
+      }
+      if (expr === 'feliz') out.push(['arc', cx - 0.5, cy + ry + 2, rx, 2, 200, 340, rig.lash]);
     });
   } else {
     for (const [cx, cy, side] of eyes) {

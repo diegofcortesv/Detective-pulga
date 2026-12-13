@@ -1,0 +1,108 @@
+{
+ "name": "nora",
+ "size": [
+  16,
+  32
+ ],
+ "palette": {
+  "k": "#2a1840",
+  "h": "#2b2244",
+  "H": "#4a3c70",
+  "s": "#e8b48e",
+  "S": "#c08a66",
+  "r": "#f08aa0",
+  "o": "#a8405a",
+  "d": "#2c8f9a",
+  "D": "#1d6470",
+  "e": "#5cc4cc",
+  "p": "#ffffff",
+  "z": "#2a1840"
+ },
+ "frames": {
+  "down_0": {
+   "rows": [
+    "......kkkk......",
+    ".....khHHhk.....",
+    ".....khhhhk.....",
+    "...kkkhhhhkkk...",
+    "..khHHHhhhHHhk..",
+    "..khHsssssshhk..",
+    "..khsssssssshk..",
+    "..khsksssskshk..",
+    "..khsrssssrshk..",
+    "..khsssoossshk..",
+    "..khhSssssShhk..",
+    "..khhkksskkhhk..",
+    "...kdpsssspdk...",
+    "..kdddppppdddk..",
+    ".kDdddddddddddDk",
+    ".kDdeddddddedDk.",
+    ".kDddddddddddDk.",
+    ".ksDddddddddDsk.",
+    "..kDddddddddDk..",
+    "..kDdddeddddDk..",
+    "..kDddddddddDk..",
+    "..kDdddeddddDk..",
+    ".kDddddddddddDk.",
+    ".kDddddeddddddk.",
+    ".kDddddddddddDk.",
+    "kDddddddedddddDk",
+    "kDDDDDDDDDDDDDDk",
+    ".kkkkkkkkkkkkkk.",
+    "....kzzkkzzk....",
+    "....kkkkkkkk....",
+    "................",
+    "................"
+   ]
+  },
+  "down_breathe": {
+   "base": "down_0",
+   "dropRow": 16,
+   "insertBlankAt": 0
+  },
+  "down_blink": {
+   "base": "down_0",
+   "patch": {
+    "7": "..khsssssssshk..",
+    "8": "..khsksssskshk.."
+   }
+  },
+  "down_tic": {
+   "base": "down_0",
+   "patch": {
+    "17": ".kDsddddddddsDk."
+   },
+   "shiftX": {
+    "from": 0,
+    "to": 11,
+    "dx": 1
+   }
+  }
+ },
+ "anims": {
+  "idle": {
+   "frames": [
+    "down_0",
+    "down_0",
+    "down_breathe",
+    "down_breathe",
+    "down_0",
+    "down_blink",
+    "down_0",
+    "down_breathe"
+   ],
+   "fps": 4
+  },
+  "tic": {
+   "frames": [
+    "down_tic",
+    "down_0",
+    "down_tic",
+    "down_tic",
+    "down_0"
+   ],
+   "fps": 6,
+   "repeat": 0
+  }
+ }
+}
