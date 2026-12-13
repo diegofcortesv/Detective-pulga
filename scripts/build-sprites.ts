@@ -181,6 +181,52 @@ function writePreview(name: string, frames: Frame[], scale: number, perRow: numb
   fs.writeFileSync(path.join(PREVIEW, `${name}.png`), PNG.sync.write(png));
 }
 
+interface FontDef {
+  cell: [number, number];
+  glyphs: Record<string, string[]>;
+  accents: Record<string, string[]>;
+  composed: Record<string, [string, string]>;
+  flipped: Record<string, string>;
+}
+
+/** Fuente pixel monoespaciada: celda de 6x11 (5 de glifo + 1 de espacio), tildes compuestas encima. */
+export function buildFont(def: FontDef) {
+  const [cw, ch] = def.cell;
+  const glyphs = new Map<string, string[]>();
+  const pad = (rows: string[]) => ['.....', '.....', ...rows].map((r) => r + '.');
+  for (const [c, rows] of Object.entries(def.glyphs)) glyphs.set(c, pad(rows));
+  for (const [c, [base, acc]] of Object.entries(def.composed)) {
+    const rows = [...glyphs.get(base)!];
+    const upper = base !== base.toLowerCase();
+    const at = upper ? 0 : 2;
+    def.accents[acc].forEach((r, i) => (rows[at + i] = r + '.'));
+    glyphs.set(c, rows);
+  }
+  for (const [c, base] of Object.entries(def.flipped)) {
+    const body = def.glyphs[base].slice(0, 7);
+    const flipped = [...body].reverse().map((r) => [...r].reverse().join(''));
+    glyphs.set(c, pad([...flipped, '.....', '.....']));
+  }
+  const chars = [...glyphs.keys()].join('');
+  const perRow = 16;
+  const rows = Math.ceil(chars.length / perRow);
+  const png = new PNG({ width: perRow * cw, height: rows * ch });
+  png.data.fill(0);
+  [...glyphs.values()].forEach((g, i) => {
+    const ox = (i % perRow) * cw;
+    const oy = Math.floor(i / perRow) * ch;
+    g.forEach((r, y) =>
+      [...r].forEach((px, x) => {
+        if (px !== '#') return;
+        const o = ((oy + y) * png.width + ox + x) * 4;
+        png.data[o] = png.data[o + 1] = png.data[o + 2] = png.data[o + 3] = 255;
+      }),
+    );
+  });
+  for (const [c, g] of glyphs) if (g.length !== ch || g.some((r) => r.length !== cw)) throw new Error(`Glifo mal formado: "${c}"`);
+  return { png, meta: { chars, width: cw, height: ch, perRow } };
+}
+
 function main() {
   fs.mkdirSync(OUT, { recursive: true });
   fs.mkdirSync(PREVIEW, { recursive: true });
@@ -211,6 +257,10 @@ function main() {
   }
   for (const [g, fs_] of pgroups) writePreview(`portrait-${g}`, fs_, 3, 8);
   writePreview('props', props.frames, 4, 10);
+  const font = buildFont(JSON.parse(fs.readFileSync(path.join(ROOT, 'art/font.json'), 'utf8')) as FontDef);
+  fs.writeFileSync(path.join(OUT, 'font.png'), PNG.sync.write(font.png));
+  fs.writeFileSync(path.join(OUT, 'font.json'), JSON.stringify(font.meta));
+  console.log(`font: ${font.meta.chars.length} caracteres`);
   for (const [n, r] of report) console.log(`${n}: ${JSON.stringify(r)}`);
 }
 

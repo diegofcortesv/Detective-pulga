@@ -37,19 +37,52 @@
     "solved": "¡Caso en marcha!"
   },
   "items": {
-    "hilo": { "name": "Hilo morado", "desc": "Estaba en la cerradura de la vitrina." },
-    "reloj": { "name": "Reloj detenido", "desc": "Se paró a las 8:30, cuando se fue la luz." },
-    "postit": { "name": "Post-it", "desc": "Dice: 24 ÷ 8. ¿Una clave?" },
-    "nota": { "name": "Mensaje de Puntadas", "desc": "HOLA DETECTIVE. TE ESPERO ESTA NOCHE." }
+    "hilo": {
+      "name": "Hilo morado",
+      "desc": "Estaba en la cerradura de la vitrina."
+    },
+    "reloj": {
+      "name": "Reloj detenido",
+      "desc": "Se paró a las 8:30, cuando se fue la luz."
+    },
+    "postit": {
+      "name": "Post-it",
+      "desc": "Dice: 24 ÷ 8. ¿Una clave?"
+    },
+    "nota": {
+      "name": "Mensaje de Puntadas",
+      "desc": "HOLA DETECTIVE. TE ESPERO ESTA NOCHE."
+    }
   },
   "hints": {
-    "vitrina": ["La vitrina tiene algo raro.", "Toca la vitrina, ahí estaba el cuerno."],
-    "reloj": ["Ese reloj no hace tic tac.", "Toca el reloj de la pared."],
-    "testigos": ["Los testigos saben cosas.", "Habla con Bruno, Nora y Teo."],
-    "acusar": ["Alguien dijo algo imposible.", "Bruno leyó con lámpara a las 8:35. ¿Había luz? Preséntale el reloj."],
-    "postit": ["Busca un número cerca de la pantalla.", "Toca el papelito amarillo del monitor."],
-    "pc": ["La computadora guarda un secreto.", "Toca la computadora y usa la clave 24 ÷ 8."],
-    "puerta": ["Algo se ríe detrás de la puerta.", "Toca la puerta del pasillo."]
+    "vitrina": [
+      "La vitrina tiene algo raro.",
+      "Toca la vitrina, ahí estaba el cuerno."
+    ],
+    "reloj": [
+      "Ese reloj no hace tic tac.",
+      "Toca el reloj de la pared."
+    ],
+    "testigos": [
+      "Los testigos saben cosas.",
+      "Habla con Bruno, Nora y Teo."
+    ],
+    "acusar": [
+      "Alguien dijo algo imposible.",
+      "Bruno leyó con lámpara a las 8:35. ¿Había luz? Preséntale el reloj."
+    ],
+    "postit": [
+      "Busca un número cerca de la pantalla.",
+      "Toca el papelito amarillo del monitor."
+    ],
+    "pc": [
+      "La computadora guarda un secreto.",
+      "Toca la computadora y usa la clave 24 ÷ 8."
+    ],
+    "puerta": [
+      "Algo se ríe detrás de la puerta.",
+      "Toca la puerta del pasillo."
+    ]
   },
   "accuse": {
     "title": "¿Qué pista lo prueba?",
@@ -66,7 +99,10 @@
     "shift": "Clave: {n}",
     "wrong": "Mmm, eso no se lee bien.",
     "right": "¡Acceso concedido!",
-    "hint": "La clave es el resultado de la cuenta."
+    "hint": "Cuenta los grupos.",
+    "keyPostit": "Clave del post-it",
+    "keyOp": "Clave del mensaje",
+    "howto": "Gira la rueda a la clave."
   },
   "night": {
     "intro": "Sobrevive de 12:00 a 6:00",
