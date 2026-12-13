@@ -97,6 +97,7 @@ export class ReceptionScene extends Phaser.Scene {
   private hints = new HintClock();
   private hintShown = 0;
   private busy = false;
+  private camFollow = true;
   private walkTween?: Phaser.Tweens.TweenChain;
   private dir: Dir = 'down';
   private marker!: Phaser.GameObjects.Image;
@@ -116,7 +117,6 @@ export class ReceptionScene extends Phaser.Scene {
     audio.playMusic('hotel');
     const bg = roomTexture(this, 'reception', WORLD_W / S, GAME_H / S, ROOMS.hotel);
     this.add.image(0, 0, bg).setOrigin(0).setScale(S).setDepth(0);
-    this.cameras.main.setBounds(0, 0, WORLD_W, GAME_H);
 
     this.grid = new Grid(Math.ceil(WORLD_W / CELL), Math.ceil(GAME_H / CELL));
     for (let cy = 0; cy < this.grid.h; cy++)
@@ -140,7 +140,8 @@ export class ReceptionScene extends Phaser.Scene {
       ev.stopPropagation();
       this.askLumi();
     });
-    this.cameras.main.startFollow(this.pul, true, 0.12, 0.12);
+    this.camFollow = true;
+    this.cameras.main.setScroll(this.camTarget(this.pul.x), 0);
 
     // Interfaz
     this.box = new DialogueBox(this);
@@ -208,7 +209,25 @@ export class ReceptionScene extends Phaser.Scene {
 
   // ---------- Bucle ----------
 
+  /** Borde izquierdo de la cámara para centrar x sin salirse del cuarto. */
+  private camTarget(x: number) {
+    return Phaser.Math.Clamp(Math.round(x - GAME_W / 2), 0, WORLD_W - GAME_W);
+  }
+
+  /**
+   * Seguimiento propio en vez de startFollow: el de Phaser asume el origen de cámara en el centro,
+   * y aquí la cámara se acerca desde la esquina (ver render.ts).
+   */
+  private followCamera(dt: number) {
+    if (!this.camFollow) return;
+    const cam = this.cameras.main;
+    const k = 1 - Math.pow(1 - 0.12, dt / (1000 / 60));
+    cam.scrollX += (this.camTarget(this.pul.x) - cam.scrollX) * k;
+    if (Math.abs(this.camTarget(this.pul.x) - cam.scrollX) < 0.5) cam.scrollX = this.camTarget(this.pul.x);
+  }
+
   update(_t: number, dt: number) {
+    this.followCamera(dt);
     // Profundidad por y y Lumi siguiendo a Pulguita
     this.pul.setDepth(this.pul.y);
     const side = this.dir === 'left' ? 30 : -30;
@@ -537,9 +556,13 @@ export class ReceptionScene extends Phaser.Scene {
       for (let i = 0; i < 6; i++) this.time.delayedCall(i * 350, () => sparkle(this, pos.x + Phaser.Math.Between(-12, 12), pos.y + Phaser.Math.Between(-12, 12), 6));
       const cam = this.cameras.main;
       if (pos.x < cam.scrollX + 40 || pos.x > cam.scrollX + GAME_W - 40) {
-        cam.stopFollow();
-        cam.pan(pos.x, GAME_H / 2, 500, 'Sine.easeInOut', false, (_c, p) => {
-          if (p === 1) this.time.delayedCall(1200, () => cam.startFollow(this.pul, true, 0.12, 0.12));
+        this.camFollow = false;
+        this.tweens.add({
+          targets: cam,
+          scrollX: this.camTarget(pos.x),
+          duration: 500,
+          ease: 'Sine.easeInOut',
+          onComplete: () => this.time.delayedCall(1200, () => (this.camFollow = true)),
         });
       }
     }

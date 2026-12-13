@@ -93,7 +93,7 @@ export class DenScene extends Phaser.Scene {
 
     this.input.on('pointerup', (p: Phaser.Input.Pointer, over: Phaser.GameObjects.GameObject[]) => {
       if (!this.placing || over.length) return;
-      this.place(this.placing, p.x, p.y);
+      this.place(this.placing, p.worldX, p.worldY);
     });
     if (state().data.den.placed.length) this.tip.setText(t('den.move'));
   }

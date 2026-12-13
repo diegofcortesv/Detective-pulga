@@ -9,7 +9,7 @@ html, body {
   -webkit-tap-highlight-color: transparent;
 }
 #game { width: 100vw; height: 100vh; height: 100dvh; }
-#game canvas { image-rendering: pixelated; image-rendering: crisp-edges; }
+#game canvas { image-rendering: pixelated; }
 
 /* Pantalla de "gira tu telefono": solo en pantallas tactiles en vertical */
 #rotate {

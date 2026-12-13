@@ -83,14 +83,14 @@ export class CesarScene extends Phaser.Scene {
     this.crystals = new CrystalCounter(this, 18, 14);
 
     this.input.on('pointerdown', (p: Phaser.Input.Pointer) => {
-      if (Phaser.Math.Distance.Between(p.x, p.y, CX, CY) < R_OUT + 14) {
-        this.dragAngle = Phaser.Math.Angle.Between(CX, CY, p.x, p.y);
+      if (Phaser.Math.Distance.Between(p.worldX, p.worldY, CX, CY) < R_OUT + 14) {
+        this.dragAngle = Phaser.Math.Angle.Between(CX, CY, p.worldX, p.worldY);
         this.dragAcc = 0;
       }
     });
     this.input.on('pointermove', (p: Phaser.Input.Pointer) => {
       if (this.dragAngle === null || !p.isDown) return;
-      const a = Phaser.Math.Angle.Between(CX, CY, p.x, p.y);
+      const a = Phaser.Math.Angle.Between(CX, CY, p.worldX, p.worldY);
       this.dragAcc += Phaser.Math.RadToDeg(Phaser.Math.Angle.Wrap(a - this.dragAngle));
       this.dragAngle = a;
       // Girar la rueda interior hacia la derecha avanza la clave.

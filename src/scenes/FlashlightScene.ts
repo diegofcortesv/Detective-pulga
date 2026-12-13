@@ -110,7 +110,7 @@ export class FlashlightScene extends Phaser.Scene {
 
   private aimAt(p: Phaser.Input.Pointer) {
     if (this.phase !== 'play') return;
-    const a = Phaser.Math.Angle.Between(ORIGIN.x, ORIGIN.y, p.x, p.y);
+    const a = Phaser.Math.Angle.Between(ORIGIN.x, ORIGIN.y, p.worldX, p.worldY);
     // La linterna apunta hacia arriba y a los lados, nunca hacia atrás.
     this.aim = Phaser.Math.Clamp(a > Math.PI / 2 ? a - Math.PI * 2 : a, -Math.PI + 0.15, -0.15);
     const dx = Math.cos(this.aim);

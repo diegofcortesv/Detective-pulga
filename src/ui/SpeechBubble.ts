@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { viewWidth } from '../render';
 import { COLORS } from '../config';
 import { audio } from '../systems/audio';
 import { ptext } from './text';
@@ -39,7 +40,7 @@ export class SpeechBubble extends Phaser.GameObjects.Container {
     const w = (this.width as number) || 40;
     // Que la burbuja no se salga de la pantalla aunque el personaje esté en el borde.
     const cam = this.scene.cameras.main;
-    const x = Phaser.Math.Clamp(this.follow.x, cam.scrollX + w / 2 + 6, cam.scrollX + cam.width - w / 2 - 6);
+    const x = Phaser.Math.Clamp(this.follow.x, cam.scrollX + w / 2 + 6, cam.scrollX + viewWidth(cam) - w / 2 - 6);
     this.setPosition(Math.round(x), Math.round(this.follow.y + this.dy - h / 2));
   }
 

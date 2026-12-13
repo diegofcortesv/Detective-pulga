@@ -1,12 +1,14 @@
 import Phaser from 'phaser';
 import { GAME_H, GAME_W } from './config';
 import { SCENES } from './scenes';
+import { PixelZoomPlugin, RENDER_SCALE, updateCanvasSmoothing } from './render';
+import { setupFullscreen } from './fullscreen';
 
 const game = new Phaser.Game({
   type: Phaser.AUTO,
   parent: 'game',
-  width: GAME_W,
-  height: GAME_H,
+  width: GAME_W * RENDER_SCALE,
+  height: GAME_H * RENDER_SCALE,
   backgroundColor: '#1b1030',
   pixelArt: true,
   roundPixels: true,
@@ -15,6 +17,7 @@ const game = new Phaser.Game({
     autoCenter: Phaser.Scale.CENTER_BOTH,
   },
   input: { activePointers: 2 },
+  plugins: { scene: [{ key: 'pixelZoom', plugin: PixelZoomPlugin, mapping: 'pixelZoom' }] },
   scene: SCENES,
 });
 
@@ -30,6 +33,11 @@ const applyOrientation = () => {
 };
 portrait.addEventListener('change', applyOrientation);
 game.events.once(Phaser.Core.Events.READY, applyOrientation);
+
+// Nitidez del lienzo según cuánto lo escale el navegador.
+game.scale.on(Phaser.Scale.Events.RESIZE, () => updateCanvasSmoothing(game.canvas));
+game.events.once(Phaser.Core.Events.READY, () => updateCanvasSmoothing(game.canvas));
+setupFullscreen();
 
 declare global {
   interface Window {

@@ -86,6 +86,13 @@ así que funciona en cualquier subcarpeta. `npm run preview` sirve `dist/` en lo
 No hace falta Node.js en el servidor. Si actualizas, borra los archivos viejos de `assets/` antes de subir los
 nuevos (los nombres llevan hash).
 
+## Jugar en el celular
+
+- El lienzo se dibuja a 2x o 3x la resolución de diseño (640x360) según la pantalla, y la cámara de cada escena se acerca en la misma proporción (`src/render.ts`). Las escenas siguen usando coordenadas de 640x360.
+- En Android, el primer toque pone el juego en pantalla completa y lo deja en horizontal (`src/fullscreen.ts`).
+- En iPhone el navegador no permite pantalla completa para páginas. Para quitar las barras: en Safari, Compartir > Agregar a pantalla de inicio, y abrir el juego desde ese ícono.
+- En pantallas más alargadas que 16:9 quedan franjas a los lados: el juego conserva su proporción para que nada se recorte.
+
 ## Estructura
 
 ```
