@@ -3,5 +3,7 @@ import { TitleScene } from './TitleScene';
 import { MapScene } from './MapScene';
 import { ReceptionScene } from './ReceptionScene';
 import { CesarScene } from './CesarScene';
+import { FlashlightScene } from './FlashlightScene';
+import { DenScene } from './DenScene';
 
-export const SCENES = [PreloadScene, TitleScene, MapScene, ReceptionScene, CesarScene];
+export const SCENES = [PreloadScene, TitleScene, MapScene, ReceptionScene, CesarScene, FlashlightScene, DenScene];

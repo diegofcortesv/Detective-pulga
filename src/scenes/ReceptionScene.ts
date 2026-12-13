@@ -474,11 +474,11 @@ export class ReceptionScene extends Phaser.Scene {
     audio.playMusic('hotel');
     const c = this.add.container(0, 0).setScrollFactor(0).setDepth(9950);
     const shade = this.add.rectangle(0, 0, GAME_W, GAME_H, COLORS.night, 0.92).setOrigin(0).setInteractive();
-    const title = ptext(this, GAME_W / 2, 90, t('end.title'), { scale: 4, color: COLORS.pink, origin: [0.5, 0.5] });
-    const body = ptext(this, GAME_W / 2, 150, t('end.body'), { color: COLORS.cream, origin: [0.5, 0.5], maxWidth: 560, align: 'center' });
-    const next = ptext(this, GAME_W / 2, 190, t('end.next'), { color: COLORS.gold, origin: [0.5, 0.5], maxWidth: 560, align: 'center' });
-    const p = this.add.sprite(GAME_W / 2, 280, 'chars', 'pulguita/celebrate_0').setScale(3).setOrigin(0.5, 1).play('pulguita_celebrate');
-    const pun = this.add.sprite(GAME_W / 2 + 120, 280, 'chars', 'puntadas/down_0').setScale(3).setOrigin(0.5, 1).play('puntadas_laugh').setAlpha(0.6);
+    const title = ptext(this, GAME_W / 2, 60, t('end.title'), { scale: 4, color: COLORS.pink, origin: [0.5, 0.5] });
+    const body = ptext(this, GAME_W / 2, 108, t('end.body'), { color: COLORS.cream, origin: [0.5, 0.5], maxWidth: 560, align: 'center' });
+    const next = ptext(this, GAME_W / 2, 140, t('end.next'), { color: COLORS.gold, origin: [0.5, 0.5], maxWidth: 560, align: 'center' });
+    const p = this.add.sprite(GAME_W / 2 - 40, 290, 'chars', 'pulguita/celebrate_0').setScale(3).setOrigin(0.5, 1).play('pulguita_celebrate');
+    const pun = this.add.sprite(GAME_W / 2 + 120, 290, 'chars', 'puntadas/down_0').setScale(3).setOrigin(0.5, 1).play('puntadas_laugh').setAlpha(0.6);
     c.add([shade, title, body, next, p, pun]);
     this.crystals.rain(6);
     return new Promise((resolve) => {

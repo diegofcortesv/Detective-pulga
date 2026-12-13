@@ -27,6 +27,7 @@ export class SpeechBubble extends Phaser.GameObjects.Container {
     scene.tweens.add({ targets: this, scale: 1, alpha: 1, duration: 180, ease: 'Back.easeOut' });
     if (opts.voice) for (let i = 0; i < Math.min(6, text.length / 4); i++) scene.time.delayedCall(i * 70, () => audio.blip(opts.voice));
     scene.add.existing(this);
+    this.track();
     scene.events.on(Phaser.Scenes.Events.UPDATE, this.track, this);
     scene.time.delayedCall(opts.ms ?? 1800 + text.length * 55, () => this.dismiss());
   }
@@ -34,7 +35,11 @@ export class SpeechBubble extends Phaser.GameObjects.Container {
   private track() {
     if (!this.follow || !this.active) return;
     const h = (this.height as number) || 20;
-    this.setPosition(Math.round(this.follow.x), Math.round(this.follow.y + this.dy - h / 2));
+    const w = (this.width as number) || 40;
+    // Que la burbuja no se salga de la pantalla aunque el personaje esté en el borde.
+    const cam = this.scene.cameras.main;
+    const x = Phaser.Math.Clamp(this.follow.x, cam.scrollX + w / 2 + 6, cam.scrollX + cam.width - w / 2 - 6);
+    this.setPosition(Math.round(x), Math.round(this.follow.y + this.dy - h / 2));
   }
 
   dismiss() {

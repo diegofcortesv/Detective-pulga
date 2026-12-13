@@ -15,7 +15,6 @@ export class TitleScene extends Phaser.Scene {
     this.cameras.main.fadeIn(300, 27, 16, 48);
     this.add.image(0, 0, skyTexture(this, 'sky', GAME_W, GAME_H)).setOrigin(0);
     const title = ptext(this, GAME_W / 2, 74, t('title.name'), { scale: 4, color: COLORS.pink, origin: [0.5, 0.5] });
-    title.setDropShadow(3, 3, COLORS.ink, 1);
     this.tweens.add({ targets: title, y: 80, duration: 1400, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
     ptext(this, GAME_W / 2, 118, t('title.subtitle'), { color: COLORS.pinkSoft, origin: [0.5, 0.5] });
 

@@ -94,7 +94,7 @@ export function denTexture(scene: Phaser.Scene, key: string, w: number, h: numbe
   g.fillStyle(0x8f74d6, 1).fillRect(0, 114, w, 6);
   g.fillStyle(0x6a4fb0, 1).fillRect(0, 120, w, 4);
   for (let y = 124; y < h; y += 8)
-    for (let x = ((y / 8) % 2) * 24; x < w; x += 48) {
+    for (let x = (((y - 124) / 8) % 2) * 24 - 24; x < w; x += 48) {
       g.fillStyle(0xd08aa8, 1).fillRect(x, y, 47, 7);
       g.fillStyle(0xe8a8c0, 1).fillRect(x, y, 47, 1);
       g.fillStyle(0xb06a88, 1).fillRect(x + 46, y, 1, 7);

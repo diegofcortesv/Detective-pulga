@@ -115,7 +115,8 @@
     "lose": "¡Bu! Puntadas te asustó.",
     "loseSub": "Respira. ¡Tú puedes!",
     "win": "¡Amaneció!",
-    "hintGroups": "Cuenta los grupos: {a} grupos de {b}."
+    "hintGroups": "Cuenta los grupos: {a} grupos de {b}.",
+    "howto": "Apunta la linterna. Con luz, Puntadas se queda quieta."
   },
   "den": {
     "title": "Mi guarida",
@@ -127,7 +128,9 @@
     "needMore": "Te faltan cristales.",
     "peluche": "Peluche unicornio",
     "lampara_luna": "Lámpara luna",
-    "poster": "Póster estrella"
+    "poster": "Póster estrella",
+    "placeShort": "Poner",
+    "placeWall": "Toca la pared para ponerlo"
   },
   "end": {
     "title": "Fin del capítulo 1",

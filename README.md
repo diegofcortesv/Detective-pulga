@@ -2,6 +2,23 @@
 
 Juego web de misterio, escape room y puzzles detectivescos en pixel art. Phaser 3, TypeScript y Vite.
 
+## Qué incluye el Hito 1
+
+1. **Mapa** con tres portales: el Hotel del Unicornio Rosa abierto y dos cerrados. Botón a la guarida y ajustes
+   (sonido, sustos suaves o normales, borrar progreso).
+2. **Recepción del hotel**: se toca el piso para caminar y los objetos para investigarlos. Seis objetos dan pistas
+   o cristales. Lumi da pistas en tres niveles (15, 30 y 45 s sin avanzar, o al tocarla).
+3. **Testigos**: Bruno, Nora y Teo. Con los tres escuchados aparece "¡Mentiste!" y se presenta una pista del
+   inventario. La prueba correcta contra Bruno es el reloj detenido.
+4. **Terminal**: rueda César con dos mensajes. La clave sale del post-it (24 ÷ 8) y de una división adaptada al
+   nivel. Tras dos intentos aparece una ayuda visual por grupos.
+5. **La noche**: linterna en el pasillo de 12:00 a 6:00. Puntadas se congela con la luz; las pilas se ganan con
+   multiplicaciones ("3 cajas × 4 pilas").
+6. **Guarida**: se compran con cristales un peluche, una lámpara luna y un póster, y se ubican arrastrando.
+7. Todo el progreso se guarda en el navegador (`localStorage`, esquema versionado con migraciones).
+
+Para empezar de cero: Mapa > Ajustes > Borrar progreso (tocar dos veces).
+
 ## Requisitos
 
 - Node.js 20 o superior y npm.
@@ -52,10 +69,10 @@ art/sprites/      personajes del mundo como matrices de paleta (JSON)
 art/portraits/    retratos 96x96 como capas de formas (JSON)
 art/props/        objetos y escenografía provisional (JSON)
 scripts/          build-sprites.ts: JSON -> atlas PNG en public/assets/gen/
-src/scenes/       escenas de Phaser
-src/systems/      diálogo, inventario, guardado, matemáticas, pistas, audio, rutas
+src/scenes/       escenas de Phaser (precarga, título, mapa, recepción, terminal César, linterna, guarida)
+src/scenes/art/   fondos provisionales dibujados por código
+src/systems/      diálogo, guardado, matemáticas, pistas, cifrado, reglas de la noche, audio, rutas
 src/ui/           componentes de interfaz
-src/minigames/    rueda César y linterna
 src/data/         textos (strings.es.json), diálogos e ítems
 tests/            pruebas de Vitest
 ```

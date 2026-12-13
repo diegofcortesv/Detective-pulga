@@ -22,7 +22,11 @@ const game = new Phaser.Game({
 const portrait = window.matchMedia('(orientation: portrait) and (pointer: coarse)');
 const applyOrientation = () => {
   if (portrait.matches) game.loop.sleep();
-  else game.loop.wake();
+  else {
+    game.loop.wake();
+    // Al girar, el contenedor cambia de tamaño mientras el juego dormía: hay que volver a ajustar la escala.
+    requestAnimationFrame(() => game.scale.refresh());
+  }
 };
 portrait.addEventListener('change', applyOrientation);
 game.events.once(Phaser.Core.Events.READY, applyOrientation);
