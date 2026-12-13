@@ -4,6 +4,9 @@ import { SCENES } from './scenes';
 import { PixelZoomPlugin, RENDER_SCALE, updateCanvasSmoothing } from './render';
 import { setupFullscreen } from './fullscreen';
 
+// Diagnóstico en el teléfono: ?gl=mobile vuelve al pipeline móvil de Phaser, ?gl=single usa una sola textura por lote.
+const glMode = new URLSearchParams(window.location.search).get('gl');
+
 const game = new Phaser.Game({
   type: Phaser.AUTO,
   parent: 'game',
@@ -12,6 +15,16 @@ const game = new Phaser.Game({
   backgroundColor: '#1b1030',
   pixelArt: true,
   roundPixels: true,
+  render: {
+    // En celulares Phaser usa por defecto un "mobile pipeline" que envía un lote por cada textura.
+    // En algunos Android el driver mezcla esos lotes y los personajes salen con el recorte de otro
+    // (caras repetidas, cuerpos partidos). El pipeline normal agrupa todas las texturas en un lote.
+    autoMobilePipeline: glMode === 'mobile',
+    maxTextures: glMode === 'single' ? 1 : -1,
+    // Sin multimuestreo: no aporta nada al pixel art y es un costo extra en el celular.
+    antialiasGL: false,
+    powerPreference: 'high-performance',
+  },
   scale: {
     mode: Phaser.Scale.FIT,
     autoCenter: Phaser.Scale.CENTER_BOTH,

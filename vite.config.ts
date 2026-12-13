@@ -17,6 +17,7 @@ const dropThirdParty = (): Plugin => ({
 export default defineConfig({
   // base relativa: el build funciona en cualquier subcarpeta (p. ej. public_html/pulguita/)
   base: './',
+  define: { __BUILD_ID__: JSON.stringify(Date.now().toString(36)) },
   plugins: [dropThirdParty()],
   build: {
     target: 'es2020',

@@ -27,15 +27,17 @@ export class PreloadScene extends Phaser.Scene {
     bar(0);
     this.load.on('progress', bar);
     const base = 'assets/gen/';
-    this.load.atlas('chars', `${base}chars.png`, `${base}chars.json`);
-    this.load.atlas('portraits', `${base}portraits.png`, `${base}portraits.json`);
-    this.load.atlas('props', `${base}props.png`, `${base}props.json`);
-    this.load.atlas('interiors', `${base}interiors.png`, `${base}interiors.json`);
+    // Cada build pide sus propios archivos: así un celular no mezcla un atlas viejo en caché con uno nuevo.
+    const v = `?v=${__BUILD_ID__}`;
+    this.load.atlas('chars', `${base}chars.png${v}`, `${base}chars.json${v}`);
+    this.load.atlas('portraits', `${base}portraits.png${v}`, `${base}portraits.json${v}`);
+    this.load.atlas('props', `${base}props.png${v}`, `${base}props.json${v}`);
+    this.load.atlas('interiors', `${base}interiors.png${v}`, `${base}interiors.json${v}`);
     for (const t of ['piso_hotel', 'piso_lab', 'piso_guarida', 'zocalo_hotel', 'zocalo_lab', 'zocalo_guarida'])
-      this.load.image(`t_${t}`, `${base}tiles/${t}.png`);
-    this.load.image('font', `${base}font.png`);
-    this.load.json('fontmeta', `${base}font.json`);
-    this.load.json('anims', `${base}anims.json`);
+      this.load.image(`t_${t}`, `${base}tiles/${t}.png${v}`);
+    this.load.image('font', `${base}font.png${v}`);
+    this.load.json('fontmeta', `${base}font.json${v}`);
+    this.load.json('anims', `${base}anims.json${v}`);
   }
 
   create() {
