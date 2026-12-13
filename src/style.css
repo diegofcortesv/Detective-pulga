@@ -1,0 +1,51 @@
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #1b1030;
+  overflow: hidden;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#game { width: 100vw; height: 100vh; height: 100dvh; }
+#game canvas { image-rendering: pixelated; image-rendering: crisp-edges; }
+
+/* Pantalla de "gira tu telefono": solo en pantallas tactiles en vertical */
+#rotate {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: #1b1030;
+  color: #ffd1e8;
+  font: bold 22px/1.3 monospace;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+@media (orientation: portrait) and (pointer: coarse) {
+  #rotate { display: flex; }
+}
+#rotate .phone {
+  width: 64px;
+  height: 112px;
+  border: 6px solid #ff6fb5;
+  border-radius: 12px;
+  box-shadow: 0 0 0 4px #2a1840, 0 0 24px #ff6fb5aa;
+  animation: girar 2.4s ease-in-out infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#rotate .screen {
+  width: 44px;
+  height: 84px;
+  background: repeating-linear-gradient(0deg, #b9a2f4 0 6px, #8f74d6 6px 12px);
+}
+@keyframes girar {
+  0%, 25% { transform: rotate(0deg); }
+  55%, 85% { transform: rotate(-90deg); }
+  100% { transform: rotate(0deg); }
+}
