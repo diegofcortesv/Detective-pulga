@@ -1,0 +1,75 @@
+{
+  "name": "puntadas",
+  "size": [
+    16,
+    32
+  ],
+  "palette": {
+    "k": "#2a1840",
+    "n": "#b788ff",
+    "m": "#8a4fd0",
+    "M": "#5e2fa0",
+    "s": "#f0d4b0",
+    "S": "#cfa27e",
+    "u": "#3fb8e8",
+    "U": "#1f7fb0",
+    "g": "#ffd34a",
+    "G": "#c99a1c",
+    "w": "#ffffff",
+    "r": "#e0486a",
+    "x": "#8a3a3a",
+    "p": "#f06fa8",
+    "P": "#c04784",
+    "q": "#43c6b0",
+    "Q": "#2c8f82",
+    "y": "#ffd34a",
+    "l": "#b69cf0",
+    "t": "#5a3a2a"
+  },
+  "frames": {
+    "idle_0": {
+      "rows": [
+        "................",
+        "................",
+        "................",
+        "................",
+        "..n...nn..n..n..",
+        ".nmn.nmmnnmn.mn.",
+        ".kmmkmmmmmmkmmk.",
+        "kmMmmmmmmmmmmMmk",
+        "kmmmmssssssmmmmk",
+        "kmmsssssssssmmk.",
+        "kmssuwssgwssmk..",
+        "kmssuUssgGssmk..",
+        "kmsrssssssrsmk..",
+        "kmssxsxsxsssmk..",
+        "kmsssxsxsxssmk..",
+        ".kmmssssssmmk...",
+        "..kkkSSSSkkk....",
+        "..kpppppqqqqk...",
+        ".ksppppPqqqQsk..",
+        ".ksppyyPqqQQsk..",
+        ".kspppyyqqQQsk..",
+        "..kppppPPqqQk...",
+        "..kpllllllqqk...",
+        "..kPllllllPQk...",
+        "..kkkkkkkkkkk...",
+        "...krkwkrkwk....",
+        "...krkwkrkwk....",
+        "...kwkrkwkrk....",
+        "...kwkrkwkrk....",
+        "...krkwkrkwk....",
+        "..kMMkk.kMMk....",
+        "..kkkk..kkkk...."
+      ]
+    },
+    "idle_tilt": {
+      "base": "idle_0",
+      "shiftX": {
+        "from": 0,
+        "to": 15,
+        "dx": 1
+      }
+    }
+  }
+}

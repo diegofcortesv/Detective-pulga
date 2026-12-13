@@ -1,0 +1,81 @@
+{
+  "name": "pulguita",
+  "size": [
+    16,
+    32
+  ],
+  "palette": {
+    "k": "#2a1840",
+    "h": "#35285a",
+    "H": "#54428a",
+    "g": "#8a78c8",
+    "s": "#f6cfa8",
+    "S": "#dca584",
+    "r": "#f48fa6",
+    "o": "#c4566c",
+    "v": "#5b3fa0",
+    "w": "#ffffff",
+    "b": "#ff6fb5",
+    "B": "#cf4a92",
+    "y": "#ffb3da",
+    "m": "#43c6b0",
+    "M": "#2c8f82",
+    "l": "#b9a2f4",
+    "L": "#8f74d6",
+    "d": "#6a4fb0",
+    "f": "#ffd966",
+    "n": "#3b2a66",
+    "p": "#ff8fc6",
+    "P": "#d9609f"
+  },
+  "frames": {
+    "idle_0": {
+      "rows": [
+        "....kkkkk.kkkkk.",
+        "...khgHHhkbyBbyk",
+        "..khgHHHHhkbBkBk",
+        ".khhHHHHHHhhkbBk",
+        ".khHHHHHHHHHhkbk",
+        ".khHhssssssHhhkk",
+        ".khhsssssssshhk.",
+        ".khhskksskkshhk.",
+        ".khhsvwssvwshhk.",
+        ".khhsrssssrshhk.",
+        ".khhsssoossshhk.",
+        ".khhHksssskHhhk.",
+        "..khkMmssmMkhk..",
+        ".khhHlmssmlHhhk.",
+        "khhllllllllllhhk",
+        "khHLlllfflllLHhk",
+        "kllLllwwwwlllLlk",
+        "kllLllbwkwlllLlk",
+        "kllLlllwwllllLlk",
+        "kllLlllllllllLlk",
+        "kddllllllllllddk",
+        "ksslLLLLLLLLlssk",
+        "kddddddddddddddk",
+        "....knnkknnk....",
+        "....knnkknnk....",
+        "....knnkknnk....",
+        "....kwwkkwwk....",
+        "...kpppkkpppk...",
+        "..kppppkkppppk..",
+        "..kPPPPkkPPPPk..",
+        "..kkkkkkkkkkkk..",
+        "................"
+      ]
+    },
+    "idle_blink": {
+      "base": "idle_0",
+      "patch": {
+        "7": ".khhsssssssshhk.",
+        "8": ".khhskksskkshhk."
+      }
+    },
+    "idle_breathe": {
+      "base": "idle_0",
+      "dropRow": 22,
+      "insertBlankAt": 0
+    }
+  }
+}

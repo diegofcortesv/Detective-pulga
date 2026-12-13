@@ -1,0 +1,46 @@
+{
+  "name": "lumi",
+  "size": [16, 16],
+  "palette": {
+    "k": "#2a1840",
+    "w": "#fdf3ff",
+    "W": "#dccaf4",
+    "V": "#a893d8",
+    "b": "#ff6fb5",
+    "B": "#cf4a92",
+    "y": "#ffb3da",
+    "f": "#ffd966",
+    "F": "#e0a63a",
+    "e": "#5b3fa0",
+    "h": "#7a5cc0",
+    "r": "#f48fa6"
+  },
+  "frames": {
+    "idle_0": {
+      "rows": [
+        "...........f....",
+        "...........f....",
+        "..........kFk...",
+        "........kbbwwwk.",
+        ".......kbyBwwwwk",
+        ".......kbBwwewwk",
+        ".bb....kbwwrwwwk",
+        "bbBkkkkkkwwwwwk.",
+        ".bBkwwwwwwwwwWk.",
+        "..BkwwwwwwwwwWk.",
+        "...kWwwwwwwwWWk.",
+        "...kVWWWWWWWVVk.",
+        "...kwkkwk.kwkkwk",
+        "...kwkkwk.kwkkwk",
+        "...khkkhk.khkkhk",
+        "...kkkkkk.kkkkkk"
+      ]
+    },
+    "idle_blink": {
+      "base": "idle_0",
+      "patch": {
+        "5": ".......kbBwwkwwk"
+      }
+    }
+  }
+}
