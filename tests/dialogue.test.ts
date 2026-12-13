@@ -12,7 +12,7 @@ const ctxOf = (flags: string[] = [], items: string[] = []): DialogueContext => (
   hasItem: (i) => items.includes(i),
 });
 
-const ACTIONS = ['acusar', 'terminal', 'noche', 'fin', 'laboratorio', 'pociones', 'salir_lab'];
+const ACTIONS = ['acusar', 'terminal', 'noche', 'fin', 'laboratorio', 'pociones', 'salir_lab', 'punteria'];
 const dir = path.resolve(__dirname, '../src/data/dialogue');
 const files = fs.readdirSync(dir).map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) as DialogueFile);
 
@@ -72,6 +72,9 @@ describe('archivos de diálogo', () => {
     expect(new DialogueRunner(obj, ctxOf([...caso, 'laboratorio_resuelto'])).open('puerta_b')!.node.action).toBe('noche');
     const lab = files.find((f) => f.id === 'lab')!;
     expect(new DialogueRunner(lab, ctxOf()).open('puerta')!.id).toBe('puerta_cerrada');
+    expect(new DialogueRunner(lab, ctxOf()).open('mesa')!.node.action).toBe('punteria');
+    expect(new DialogueRunner(lab, ctxOf(['sombras_limpias'])).open('mesa')!.node.action).toBe('pociones');
+    expect(new DialogueRunner(lab, ctxOf(['sombras_limpias', 'pociones_listas'])).open('mesa')!.id).toBe('mesa_lista');
     expect(new DialogueRunner(lab, ctxOf(['pociones_listas'])).open('puerta')!.node.give).toContain('boton');
   });
 

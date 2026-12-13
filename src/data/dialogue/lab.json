@@ -29,7 +29,7 @@
     {
      "who": "lumi",
      "face": "sospechosa",
-     "text": "Y la mesa tiene recetas de pociones."
+     "text": "Y unas sombras con números tapan la mesa."
     }
    ],
    "set": {
@@ -38,11 +38,18 @@
   },
   "mesa": {
    "if": {
-    "not": {
-     "flag": "pociones_listas"
-    }
+    "all": [
+     {
+      "flag": "sombras_limpias"
+     },
+     {
+      "not": {
+       "flag": "pociones_listas"
+      }
+     }
+    ]
    },
-   "else": "mesa_lista",
+   "else": "mesa_sombras",
    "say": [
     {
      "who": "lumi",
@@ -121,6 +128,27 @@
      "text": "Un mapa con una estrella en el hotel."
     }
    ]
+  },
+  "mesa_sombras": {
+   "if": {
+    "not": {
+     "flag": "sombras_limpias"
+    }
+   },
+   "else": "mesa_lista",
+   "say": [
+    {
+     "who": "pulguita",
+     "face": "sospechosa",
+     "text": "Las sombras no nos dejan llegar a la mesa."
+    },
+    {
+     "who": "lumi",
+     "face": "feliz",
+     "text": "¡Mi cuerno lanza destellos! Tú apuntas."
+    }
+   ],
+   "action": "punteria"
   }
  }
 }

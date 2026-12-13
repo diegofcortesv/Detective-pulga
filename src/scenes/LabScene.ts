@@ -116,8 +116,22 @@ export class LabScene extends Phaser.Scene {
         this.tweens.add({ targets: b, y: b.y - 40, alpha: 0, duration: 1400, onComplete: () => b.destroy() });
       },
     });
+    if (!state().flag('sombras_limpias')) this.drawShadows();
     const zone = this.add.zone(TABLE_X, TABLE_Y - 40, 230, 110).setDepth(TABLE_Y + 3);
     this.tappable(zone, 'mesa');
+  }
+
+  /** Sombras flotando sobre la mesa hasta que se hace la puntería. */
+  private drawShadows() {
+    for (let i = 0; i < 4; i++) {
+      const x = TABLE_X - 75 + i * 50;
+      const y = TABLE_Y - 58 + (i % 2) * 14;
+      const g = this.add.graphics().setDepth(TABLE_Y + 2).setPosition(x, y);
+      g.fillStyle(0x1b0f33, 0.9).fillEllipse(0, 0, 44, 36);
+      for (let k = -1; k <= 1; k++) g.fillCircle(k * 11, 14, 7);
+      g.fillStyle(0xffffff, 1).fillEllipse(-8, -6, 6, 8).fillEllipse(8, -6, 6, 8);
+      this.tweens.add({ targets: g, y: y - 8, duration: 900 + i * 150, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+    }
   }
 
   private tappable(obj: Phaser.GameObjects.GameObject & { on: Phaser.GameObjects.GameObject['on'] }, node: string) {
@@ -178,6 +192,9 @@ export class LabScene extends Phaser.Scene {
 
   private doAction(action: string) {
     switch (action) {
+      case 'punteria':
+        goTo(this, 'Aim');
+        break;
       case 'pociones':
         goTo(this, 'Potion');
         break;
@@ -194,7 +211,7 @@ export class LabScene extends Phaser.Scene {
   private hint() {
     if (this.busy || this.box.showing) return;
     squash(this, this.lumi, 0.1);
-    void this.box.play([{ who: 'lumi', face: 'pensativa', text: state().flag('pociones_listas') ? t('lab.hintDoor') : t('lab.hintTable') }]).then(() => this.box.close());
+    void this.box.play([{ who: 'lumi', face: 'pensativa', text: state().flag('pociones_listas') ? t('lab.hintDoor') : state().flag('sombras_limpias') ? t('lab.hintTable') : t('lab.hintShadows') }]).then(() => this.box.close());
   }
 
   private leave(force = false) {

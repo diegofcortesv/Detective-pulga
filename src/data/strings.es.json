@@ -156,7 +156,8 @@
     "title": "Laboratorio secreto",
     "back": "Subir",
     "hintTable": "Toca la mesa de las pociones.",
-    "hintDoor": "Las tres luces brillan. ¡Toca la puerta!"
+    "hintDoor": "Las tres luces brillan. ¡Toca la puerta!",
+    "hintShadows": "Las sombras tapan la mesa. ¡Tócalas!"
   },
   "potion": {
     "title": "Pociones",
@@ -171,5 +172,18 @@
     "spill": "¡Pum! Se rebosó. Vamos de nuevo.",
     "hint": "Cada raya es 1/8. Cuenta las rayas hasta la marca.",
     "done": "¡Las tres luces están encendidas!"
+  },
+  "aim": {
+    "wave": "Oleada {n} de 3",
+    "ruleMult": "Toca los múltiplos de {k}",
+    "ruleProd": "Toca el resultado de {a} × {b}",
+    "combo": "Combo x{m}",
+    "score": "Puntos: {s}",
+    "missMult": "{n} no es múltiplo de {k}. ¡Prueba otra!",
+    "missProd": "{a} × {b} no da {n}. ¡Prueba otra!",
+    "hintMult": "Cuenta de {k} en {k}: {list}...",
+    "hintProd": "{a} grupos de {b}: {list}... ¿y uno más?",
+    "done": "¡Sombras fuera! La mesa está libre.",
+    "summary": "Puntos: {s}   Mejor combo: {c}"
   }
 }
