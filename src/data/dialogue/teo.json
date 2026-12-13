@@ -1,0 +1,132 @@
+{
+ "id": "teo",
+ "entry": [
+  {
+   "node": "saludo"
+  }
+ ],
+ "nodes": {
+  "saludo": {
+   "if": {
+    "not": {
+     "flag": "hablo_teo"
+    }
+   },
+   "else": "menu",
+   "say": [
+    {
+     "who": "teo",
+     "face": "feliz",
+     "text": "¡Quiubo! Soy Teo, el jardinero."
+    }
+   ],
+   "next": "menu"
+  },
+  "menu": {
+   "say": [
+    {
+     "who": "teo",
+     "face": "neutral",
+     "text": "¿Qué quieres saber, detective?"
+    }
+   ],
+   "choices": [
+    {
+     "label": "¿Dónde estabas?",
+     "icon": "pregunta",
+     "goto": "donde"
+    },
+    {
+     "label": "¿Viste algo raro?",
+     "icon": "lupa",
+     "goto": "raro"
+    },
+    {
+     "label": "¡Mentiste!",
+     "icon": "acusar",
+     "action": "acusar",
+     "arg": "teo",
+     "if": {
+      "all": [
+       {
+        "flag": "hablo_bruno"
+       },
+       {
+        "flag": "hablo_nora"
+       },
+       {
+        "flag": "hablo_teo"
+       },
+       {
+        "not": {
+         "flag": "bruno_confeso"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "label": "Chao",
+     "icon": "adios",
+     "goto": "chao"
+    }
+   ]
+  },
+  "donde": {
+   "say": [
+    {
+     "who": "teo",
+     "face": "neutral",
+     "text": "A las 8:35 buscaba velas a tientas."
+    },
+    {
+     "who": "teo",
+     "face": "feliz",
+     "text": "¡Todo estaba oscurísimo!"
+    }
+   ],
+   "set": {
+    "hablo_teo": true
+   },
+   "next": "menu"
+  },
+  "raro": {
+   "say": [
+    {
+     "who": "teo",
+     "face": "pensativa",
+     "text": "Vi huellitas chiquitas en la tierra de las matas."
+    },
+    {
+     "who": "teo",
+     "face": "pensativa",
+     "text": "Como de zapatos de muñeca."
+    }
+   ],
+   "next": "menu"
+  },
+  "chao": {
+   "say": [
+    {
+     "who": "teo",
+     "face": "feliz",
+     "text": "¡Suerte, detective!"
+    }
+   ]
+  },
+  "inocente": {
+   "say": [
+    {
+     "who": "teo",
+     "face": "asustada",
+     "text": "¡Yo buscaba velas! No había luz."
+    },
+    {
+     "who": "lumi",
+     "face": "pensativa",
+     "text": "Revisa bien lo que dijo cada uno."
+    }
+   ]
+  }
+ }
+}

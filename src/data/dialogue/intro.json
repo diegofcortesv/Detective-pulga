@@ -1,0 +1,47 @@
+{
+ "id": "intro",
+ "entry": [
+  {
+   "node": "inicio"
+  }
+ ],
+ "nodes": {
+  "inicio": {
+   "say": [
+    {
+     "who": "lumi",
+     "face": "feliz",
+     "text": "¡Llegamos, Pulguita! El Hotel del Unicornio Rosa."
+    },
+    {
+     "who": "lumi",
+     "face": "asustada",
+     "text": "Anoche se fue la luz diez minutos."
+    },
+    {
+     "who": "lumi",
+     "face": "asustada",
+     "text": "Y el cuerno mágico desapareció de la vitrina."
+    },
+    {
+     "who": "pulguita",
+     "face": "sospechosa",
+     "text": "Sin el cuerno, el hotel pierde su color rosa."
+    },
+    {
+     "who": "pulguita",
+     "face": "feliz",
+     "text": "Tranquila, Lumi. Toquemos todo y busquemos pistas."
+    },
+    {
+     "who": "lumi",
+     "face": "feliz",
+     "text": "Si te atascas, tócame. ¡Mi cuerno te ayuda!"
+    }
+   ],
+   "set": {
+    "intro_vista": true
+   }
+  }
+ }
+}

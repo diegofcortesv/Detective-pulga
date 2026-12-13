@@ -1,0 +1,196 @@
+{
+ "id": "bruno",
+ "entry": [
+  {
+   "if": {
+    "flag": "bruno_confeso"
+   },
+   "node": "post"
+  },
+  {
+   "node": "saludo"
+  }
+ ],
+ "nodes": {
+  "saludo": {
+   "if": {
+    "not": {
+     "flag": "hablo_bruno"
+    }
+   },
+   "else": "menu",
+   "say": [
+    {
+     "who": "bruno",
+     "face": "feliz",
+     "text": "¡Hola! Soy Bruno, el chef del hotel."
+    }
+   ],
+   "next": "menu"
+  },
+  "menu": {
+   "say": [
+    {
+     "who": "bruno",
+     "face": "neutral",
+     "text": "¿Qué quieres saber, detective?"
+    }
+   ],
+   "choices": [
+    {
+     "label": "¿Dónde estabas?",
+     "icon": "pregunta",
+     "goto": "donde"
+    },
+    {
+     "label": "¿Viste algo raro?",
+     "icon": "lupa",
+     "goto": "raro"
+    },
+    {
+     "label": "¡Mentiste!",
+     "icon": "acusar",
+     "action": "acusar",
+     "arg": "bruno",
+     "if": {
+      "all": [
+       {
+        "flag": "hablo_bruno"
+       },
+       {
+        "flag": "hablo_nora"
+       },
+       {
+        "flag": "hablo_teo"
+       },
+       {
+        "not": {
+         "flag": "bruno_confeso"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "label": "Chao",
+     "icon": "adios",
+     "goto": "chao"
+    }
+   ]
+  },
+  "donde": {
+   "say": [
+    {
+     "who": "bruno",
+     "face": "feliz",
+     "text": "A las 8:35 leí mi receta de galletas."
+    },
+    {
+     "who": "bruno",
+     "face": "feliz",
+     "text": "Con la lámpara del techo encendida."
+    },
+    {
+     "who": "pulguita",
+     "face": "pensativa",
+     "text": "Mmm... a las 8:35. Lo anoto."
+    }
+   ],
+   "set": {
+    "hablo_bruno": true
+   },
+   "next": "menu"
+  },
+  "raro": {
+   "say": [
+    {
+     "who": "bruno",
+     "face": "pensativa",
+     "text": "¿Raro? Nada raro. Solo olor a galletas."
+    }
+   ],
+   "next": "menu"
+  },
+  "chao": {
+   "say": [
+    {
+     "who": "bruno",
+     "face": "feliz",
+     "text": "¡Suerte, detective!"
+    }
+   ]
+  },
+  "inocente": {
+   "say": []
+  },
+  "confeso": {
+   "say": [
+    {
+     "who": "pulguita",
+     "face": "sospechosa",
+     "text": "A las 8:35 no había luz."
+    },
+    {
+     "who": "pulguita",
+     "face": "sospechosa",
+     "text": "El reloj se paró a las 8:30, con el apagón."
+    },
+    {
+     "who": "bruno",
+     "face": "asustada",
+     "text": "¡Está bien, está bien! Mentí."
+    },
+    {
+     "who": "bruno",
+     "face": "asustada",
+     "text": "Me dio miedo contar lo que vi."
+    },
+    {
+     "who": "bruno",
+     "face": "asustada",
+     "text": "Una muñeca de trapo caminando sola por el pasillo."
+    },
+    {
+     "who": "bruno",
+     "face": "asustada",
+     "text": "Se llama Puntadas. Dejó algo en la computadora."
+    },
+    {
+     "who": "lumi",
+     "face": "asustada",
+     "text": "¿Una muñeca que camina? ¡Qué miedo!"
+    }
+   ],
+   "set": {
+    "bruno_confeso": true
+   },
+   "reward": {
+    "id": "confesion",
+    "n": 5
+   }
+  },
+  "prueba_floja": {
+   "say": [
+    {
+     "who": "bruno",
+     "face": "sospechosa",
+     "text": "Eso no prueba nada, detective."
+    },
+    {
+     "who": "lumi",
+     "face": "pensativa",
+     "text": "¿Qué no funcionaba a las 8:35?"
+    }
+   ]
+  },
+  "post": {
+   "say": [
+    {
+     "who": "bruno",
+     "face": "asustada",
+     "text": "Por favor, no le digan a Puntadas que hablé."
+    }
+   ]
+  }
+ }
+}

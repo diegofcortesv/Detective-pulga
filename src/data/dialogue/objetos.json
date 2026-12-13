@@ -1,0 +1,403 @@
+{
+ "id": "objetos",
+ "entry": [
+  {
+   "node": "vitrina"
+  }
+ ],
+ "nodes": {
+  "vitrina": {
+   "if": {
+    "not": {
+     "flag": "vitrina_vista"
+    }
+   },
+   "else": "vitrina_otra",
+   "say": [
+    {
+     "who": "pulguita",
+     "face": "pensativa",
+     "text": "La vitrina está abierta, y nadie la forzó."
+    },
+    {
+     "who": "lumi",
+     "face": "sospechosa",
+     "text": "¡Mira! Un hilo morado en la cerradura."
+    }
+   ],
+   "set": {
+    "vitrina_vista": true
+   },
+   "give": [
+    "hilo"
+   ],
+   "reward": {
+    "id": "hilo",
+    "n": 1
+   }
+  },
+  "vitrina_otra": {
+   "say": [
+    {
+     "who": "pulguita",
+     "face": "pensativa",
+     "text": "Aquí estaba el cuerno del unicornio."
+    }
+   ]
+  },
+  "reloj": {
+   "if": {
+    "not": {
+     "flag": "reloj_visto"
+    }
+   },
+   "else": "reloj_otra",
+   "say": [
+    {
+     "who": "pulguita",
+     "face": "sospechosa",
+     "text": "Este reloj se detuvo a las 8:30."
+    },
+    {
+     "who": "lumi",
+     "face": "asustada",
+     "text": "¡A esa hora empezó el apagón!"
+    },
+    {
+     "who": "lumi",
+     "face": "neutral",
+     "text": "La luz volvió diez minutos después."
+    }
+   ],
+   "set": {
+    "reloj_visto": true
+   },
+   "give": [
+    "reloj"
+   ],
+   "reward": {
+    "id": "reloj",
+    "n": 1
+   }
+  },
+  "reloj_otra": {
+   "say": [
+    {
+     "who": "pulguita",
+     "face": "pensativa",
+     "text": "Sigue marcando las 8:30."
+    }
+   ]
+  },
+  "piano": {
+   "if": {
+    "not": {
+     "flag": "piano_visto"
+    }
+   },
+   "else": "piano_otra",
+   "say": [
+    {
+     "who": "lumi",
+     "face": "asustada",
+     "text": "¡El piano sonó solito!"
+    },
+    {
+     "who": "pulguita",
+     "face": "pensativa",
+     "text": "Nadie lo está tocando. Qué raro..."
+    }
+   ],
+   "set": {
+    "piano_visto": true
+   },
+   "reward": {
+    "id": "piano",
+    "n": 1
+   }
+  },
+  "piano_otra": {
+   "say": [
+    {
+     "who": "lumi",
+     "face": "asustada",
+     "text": "¡Otra vez! Ese piano esconde algo."
+    }
+   ]
+  },
+  "postit": {
+   "if": {
+    "not": {
+     "item": "postit"
+    }
+   },
+   "else": "postit_otra",
+   "say": [
+    {
+     "who": "pulguita",
+     "face": "feliz",
+     "text": "Un post-it pegado al monitor."
+    },
+    {
+     "who": "pulguita",
+     "face": "pensativa",
+     "text": "Dice: veinticuatro dividido entre ocho."
+    },
+    {
+     "who": "lumi",
+     "face": "feliz",
+     "text": "¿Será una clave secreta?"
+    }
+   ],
+   "give": [
+    "postit"
+   ],
+   "reward": {
+    "id": "postit",
+    "n": 1
+   }
+  },
+  "postit_otra": {
+   "say": [
+    {
+     "who": "pulguita",
+     "face": "pensativa",
+     "text": "24 ÷ 8. Ya está en mis pistas."
+    }
+   ]
+  },
+  "lampara": {
+   "if": {
+    "not": {
+     "flag": "lampara_vista"
+    }
+   },
+   "else": "lampara_otra",
+   "say": [
+    {
+     "who": "pulguita",
+     "face": "pensativa",
+     "text": "Esta lámpara del techo es eléctrica."
+    },
+    {
+     "who": "lumi",
+     "face": "pensativa",
+     "text": "Entonces sin luz no puede prender."
+    }
+   ],
+   "set": {
+    "lampara_vista": true
+   }
+  },
+  "lampara_otra": {
+   "say": [
+    {
+     "who": "lumi",
+     "face": "pensativa",
+     "text": "Sin luz, esta lámpara no prende."
+    }
+   ]
+  },
+  "planta": {
+   "if": {
+    "not": {
+     "flag": "planta_vista"
+    }
+   },
+   "else": "planta_otra",
+   "say": [
+    {
+     "who": "lumi",
+     "face": "feliz",
+     "text": "¡Algo brilla entre las hojas!"
+    }
+   ],
+   "set": {
+    "planta_vista": true
+   },
+   "reward": {
+    "id": "planta",
+    "n": 3
+   }
+  },
+  "planta_otra": {
+   "say": [
+    {
+     "who": "lumi",
+     "face": "neutral",
+     "text": "Solo hojas... y una lombriz."
+    }
+   ]
+  },
+  "cuadro": {
+   "if": {
+    "not": {
+     "flag": "cuadro_visto"
+    }
+   },
+   "else": "cuadro_otra",
+   "say": [
+    {
+     "who": "pulguita",
+     "face": "feliz",
+     "text": "Un unicornio rosa. Igualito a ti, Lumi."
+    },
+    {
+     "who": "lumi",
+     "face": "feliz",
+     "text": "¡Yo soy más bonita!"
+    }
+   ],
+   "set": {
+    "cuadro_visto": true
+   },
+   "reward": {
+    "id": "cuadro",
+    "n": 1
+   }
+  },
+  "cuadro_otra": {
+   "say": [
+    {
+     "who": "lumi",
+     "face": "feliz",
+     "text": "Definitivamente soy más bonita."
+    }
+   ]
+  },
+  "pc": {
+   "if": {
+    "flag": "terminal_resuelta"
+   },
+   "else": "pc_clave",
+   "say": [
+    {
+     "who": "pulguita",
+     "face": "pensativa",
+     "text": "Ya leímos el mensaje de Puntadas."
+    }
+   ]
+  },
+  "pc_clave": {
+   "if": {
+    "item": "postit"
+   },
+   "else": "pc_sin",
+   "say": [
+    {
+     "who": "pulguita",
+     "face": "feliz",
+     "text": "¡Tengo una clave! Abramos la terminal."
+    }
+   ],
+   "action": "terminal"
+  },
+  "pc_sin": {
+   "say": [
+    {
+     "who": "pulguita",
+     "face": "pensativa",
+     "text": "Hay un mensaje cifrado en la pantalla."
+    },
+    {
+     "who": "lumi",
+     "face": "pensativa",
+     "text": "Necesitamos una clave. Busquemos un número."
+    }
+   ]
+  },
+  "puerta": {
+   "if": {
+    "flag": "noche_superada"
+   },
+   "else": "puerta_b",
+   "say": [
+    {
+     "who": "pulguita",
+     "face": "feliz",
+     "text": "Ya amaneció. El pasillo está tranquilo."
+    }
+   ]
+  },
+  "puerta_b": {
+   "if": {
+    "all": [
+     {
+      "flag": "terminal_resuelta"
+     },
+     {
+      "flag": "bruno_confeso"
+     }
+    ]
+   },
+   "else": "puerta_no",
+   "say": [
+    {
+     "who": "lumi",
+     "face": "asustada",
+     "text": "Está muy oscuro... ¿oíste esa risita?"
+    },
+    {
+     "who": "pulguita",
+     "face": "sospechosa",
+     "text": "Tengo mi linterna. ¡Vamos, Lumi!"
+    }
+   ],
+   "action": "noche"
+  },
+  "puerta_no": {
+   "say": [
+    {
+     "who": "pulguita",
+     "face": "pensativa",
+     "text": "Es el pasillo. Primero resolvamos lo de aquí."
+    }
+   ]
+  },
+  "aviso_noche": {
+   "say": [
+    {
+     "who": "lumi",
+     "face": "asustada",
+     "text": "¿Escuchaste eso? Alguien se rió."
+    },
+    {
+     "who": "pulguita",
+     "face": "sospechosa",
+     "text": "Puntadas nos espera esta noche. En el pasillo."
+    }
+   ],
+   "set": {
+    "aviso_noche": true
+   }
+  },
+  "final": {
+   "say": [
+    {
+     "who": "lumi",
+     "face": "feliz",
+     "text": "¡Amaneció! Sobreviviste a la noche."
+    },
+    {
+     "who": "pulguita",
+     "face": "sospechosa",
+     "text": "Puntadas se escondió debajo del piano."
+    },
+    {
+     "who": "lumi",
+     "face": "asustada",
+     "text": "¿Debajo del piano? ¿Qué hay ahí?"
+    },
+    {
+     "who": "pulguita",
+     "face": "feliz",
+     "text": "Una puerta secreta. ¡Ese es nuestro próximo caso!"
+    }
+   ],
+   "set": {
+    "final_visto": true
+   },
+   "action": "fin"
+  }
+ }
+}
