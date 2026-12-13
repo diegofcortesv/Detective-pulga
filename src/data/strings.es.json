@@ -56,6 +56,10 @@
     "boton": {
       "name": "Botón azul",
       "desc": "Estaba en el laboratorio. Es igual al ojo de Puntadas."
+    },
+    "fragmento": {
+      "name": "Fragmento 1 de 3",
+      "desc": "Brilla rosa. Hay dos más en otros mundos."
     }
   },
   "hints": {
@@ -148,9 +152,9 @@
     "sofa": "Sofá rosa"
   },
   "end": {
-    "title": "Fin del capítulo 1",
-    "body": "Puntadas escapó por debajo del piano...",
-    "next": "Continuará: el laboratorio secreto"
+    "title": "Caso cerrado",
+    "body": "El cuerno volvió a la vitrina y el hotel sigue rosa.",
+    "next": "Continuará: la Academia de Guardianas"
   },
   "lab": {
     "title": "Laboratorio secreto",
@@ -185,5 +189,41 @@
     "hintProd": "{a} grupos de {b}: {list}... ¿y uno más?",
     "done": "¡Sombras fuera! La mesa está libre.",
     "summary": "Puntos: {s}   Mejor combo: {c}"
+  },
+  "board": {
+    "title": "Tablero de detective",
+    "howto": "Arrastra cada pista a su pregunta.",
+    "q": {
+      "cuando": "¿Cuándo pasó?",
+      "vitrina": "¿Quién abrió?",
+      "mintio": "¿Quién mintió?",
+      "escondite": "¿Dónde se oculta?"
+    },
+    "cards": {
+      "reloj": "Reloj 8:30",
+      "hilo": "Hilo morado",
+      "postit": "Post-it",
+      "bruno": "Chef Bruno",
+      "nota": "Mensaje",
+      "boton": "Botón azul"
+    },
+    "right": [
+      "¡Sí! El hilo rojo lo une todo.",
+      "¡Eso es! Otra pista conectada.",
+      "¡Bien pensado, detective!"
+    ],
+    "wrong": "Hmm, esa pista no responde eso.",
+    "useless": "Esa pista no responde ninguna pregunta.",
+    "tell": "Ahora cuéntale tu teoría a Lumi en voz alta.",
+    "tellNoRec": "Cuéntale tu teoría a Lumi en voz alta. ¡Ella escucha!",
+    "rec": "Grabar",
+    "stop": "Parar",
+    "play": "Escuchar",
+    "done": "Terminé",
+    "recording": "Grabando... cuenta qué pasó.",
+    "recorded": "¡Listo! Toca Escuchar para oírte.",
+    "micDenied": "No hay micrófono. Cuéntala igual, Lumi te oye.",
+    "fragment": "¡Fragmento 1 de 3!",
+    "fragmentBody": "Dentro del cuerno brillaba esto. Un misterio une los tres mundos."
   }
 }

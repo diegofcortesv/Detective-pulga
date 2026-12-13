@@ -8,5 +8,6 @@ import { DenScene } from './DenScene';
 import { LabScene } from './LabScene';
 import { PotionScene } from './PotionScene';
 import { AimScene } from './AimScene';
+import { BoardScene } from './BoardScene';
 
-export const SCENES = [PreloadScene, TitleScene, MapScene, ReceptionScene, CesarScene, FlashlightScene, DenScene, LabScene, PotionScene, AimScene];
+export const SCENES = [PreloadScene, TitleScene, MapScene, ReceptionScene, CesarScene, FlashlightScene, DenScene, LabScene, PotionScene, AimScene, BoardScene];

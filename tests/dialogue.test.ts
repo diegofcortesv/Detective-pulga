@@ -12,7 +12,7 @@ const ctxOf = (flags: string[] = [], items: string[] = []): DialogueContext => (
   hasItem: (i) => items.includes(i),
 });
 
-const ACTIONS = ['acusar', 'terminal', 'noche', 'fin', 'laboratorio', 'pociones', 'salir_lab', 'punteria'];
+const ACTIONS = ['acusar', 'terminal', 'noche', 'tablero', 'laboratorio', 'pociones', 'salir_lab', 'punteria'];
 const dir = path.resolve(__dirname, '../src/data/dialogue');
 const files = fs.readdirSync(dir).map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) as DialogueFile);
 

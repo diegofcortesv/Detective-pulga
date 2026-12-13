@@ -383,19 +383,19 @@
     },
     {
      "who": "pulguita",
-     "face": "sospechosa",
-     "text": "Puntadas huyó, pero dejó muchas pistas."
+     "face": "feliz",
+     "text": "¡Mira! Puntadas dejó el cuerno en el pasillo."
     },
     {
      "who": "lumi",
-     "face": "feliz",
-     "text": "¡Ese es nuestro próximo caso!"
+     "face": "sospechosa",
+     "text": "¿Por qué lo devolvió? Armemos la teoría."
     }
    ],
    "set": {
     "final_visto": true
    },
-   "action": "fin"
+   "action": "tablero"
   },
   "piano_trampilla": {
    "if": {

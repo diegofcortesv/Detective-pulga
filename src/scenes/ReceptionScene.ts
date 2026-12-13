@@ -408,8 +408,9 @@ export class ReceptionScene extends Phaser.Scene {
         audio.stopMusic();
         goTo(this, 'Flashlight');
         break;
-      case 'fin':
-        await this.endCard();
+      case 'tablero':
+        audio.stopMusic();
+        goTo(this, 'Board');
         break;
     }
   }
@@ -480,28 +481,6 @@ export class ReceptionScene extends Phaser.Scene {
               },
             }),
           ),
-      });
-    });
-  }
-
-  private endCard(): Promise<void> {
-    audio.playMusic('hotel');
-    const c = this.add.container(0, 0).setScrollFactor(0).setDepth(9950);
-    const shade = this.add.rectangle(0, 0, GAME_W, GAME_H, COLORS.night, 0.92).setOrigin(0).setInteractive();
-    const title = ptext(this, GAME_W / 2, 60, t('end.title'), { scale: 4, color: COLORS.pink, origin: [0.5, 0.5] });
-    const body = ptext(this, GAME_W / 2, 108, t('end.body'), { color: COLORS.cream, origin: [0.5, 0.5], maxWidth: 560, align: 'center' });
-    const next = ptext(this, GAME_W / 2, 140, t('end.next'), { color: COLORS.gold, origin: [0.5, 0.5], maxWidth: 560, align: 'center' });
-    const p = this.add.sprite(GAME_W / 2 - 40, 290, 'chars', 'pulguita/celebrate_0').setScale(3).setOrigin(0.5, 1).play('pulguita_celebrate');
-    const pun = this.add.sprite(GAME_W / 2 + 120, 290, 'chars', 'puntadas/down_0').setScale(3).setOrigin(0.5, 1).play('puntadas_laugh').setAlpha(0.6);
-    c.add([shade, title, body, next, p, pun]);
-    this.crystals.rain(6);
-    return new Promise((resolve) => {
-      this.time.delayedCall(1200, () => {
-        const btn = new Button(this, GAME_W / 2, 326, t('ui.map'), () => {
-          resolve();
-          this.leave();
-        }, { icon: 'icon_mapa', fill: COLORS.pink, depth: 9960 }).setScrollFactor(0);
-        c.add(btn);
       });
     });
   }
@@ -614,7 +593,7 @@ export class ReceptionScene extends Phaser.Scene {
     } else if (s.flag('laboratorio_resuelto') && !s.flag('aviso_noche')) {
       audio.giggle();
       await this.runDialogue('objetos', 'aviso_noche', { x: this.pul.x, y: this.pul.y - 60 });
-    } else if (s.flag('noche_superada') && !s.flag('final_visto')) {
+    } else if (s.flag('noche_superada') && !s.flag('caso_cerrado')) {
       await this.runDialogue('objetos', 'final', { x: this.pul.x, y: this.pul.y - 60 });
     }
     this.busy = false;
