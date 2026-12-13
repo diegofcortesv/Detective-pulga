@@ -42,13 +42,36 @@ export class DialogueBox extends Phaser.GameObjects.Container {
   private blinking = 0;
   private acc = 0;
   private readyAt = 0;
-  active = false;
+  /** La caja está abierta (no se usa `active`, que es de Phaser y controla la actualización del objeto). */
+  showing = false;
+  /** Momento en que se pueden tocar las fichas (evita que el toque que salta el texto elija una sin querer). */
+  private chipsReadyAt = 0;
+  /** El toque empezó sobre la caja: solo así avanza al soltar. */
+  private pressed = false;
+  private readonly onUpdate = (_t: number, dt: number) => this.tick(dt);
 
   constructor(scene: Phaser.Scene) {
     super(scene, 0, 0);
     this.setDepth(9500).setVisible(false);
     this.blocker = scene.add.zone(0, 0, GAME_W, GAME_H).setOrigin(0).setInteractive();
-    this.blocker.on('pointerdown', () => this.tap());
+    // Se avanza al SOLTAR, y solo si el toque empezó aquí: así el mismo toque no atraviesa la caja y no
+    // activa lo que haya debajo (la pestaña del inventario, el piso).
+    this.blocker.on('pointerdown', () => (this.pressed = true));
+    this.blocker.on('pointerup', () => {
+      if (this.pressed) this.tap();
+      this.pressed = false;
+    });
+    this.blocker.on('pointerout', () => (this.pressed = false));
+    // En computador también se avanza con Espacio o Enter.
+    const key = () => {
+      if (!this.chips.length) this.tap();
+    };
+    scene.input.keyboard?.on('keydown-SPACE', key);
+    scene.input.keyboard?.on('keydown-ENTER', key);
+    this.once(Phaser.GameObjects.Events.DESTROY, () => {
+      scene.input.keyboard?.off('keydown-SPACE', key);
+      scene.input.keyboard?.off('keydown-ENTER', key);
+    });
     this.panel = scene.add.graphics();
     this.frameG = scene.add.graphics();
     this.portrait = scene.add.image(0, 0, 'portraits', 'pulguita/neutral_0').setOrigin(0);
@@ -60,7 +83,8 @@ export class DialogueBox extends Phaser.GameObjects.Container {
     this.add([this.blocker, this.panel, this.frameG, this.portrait, this.nameTag, this.bodyText, this.arrow]);
     scene.add.existing(this);
     this.setScrollFactor(0, 0, true);
-    scene.events.on(Phaser.Scenes.Events.UPDATE, (_t: number, dt: number) => this.tick(dt));
+    scene.events.on(Phaser.Scenes.Events.UPDATE, this.onUpdate);
+    this.once(Phaser.GameObjects.Events.DESTROY, () => scene.events.off(Phaser.Scenes.Events.UPDATE, this.onUpdate));
   }
 
   private layout(who: string) {
@@ -103,16 +127,28 @@ export class DialogueBox extends Phaser.GameObjects.Container {
   }
 
   open() {
-    if (this.active) return;
-    this.active = true;
+    if (this.showing) return;
+    this.showing = true;
+    this.pressed = false;
+    // Si venía cerrándose, se cancela ese cierre para que no la oculte después de abrirla.
+    this.scene.tweens.killTweensOf(this);
     this.setVisible(true).setAlpha(0);
     this.scene.tweens.add({ targets: this, alpha: 1, duration: 120 });
   }
 
   close() {
-    this.active = false;
+    this.showing = false;
+    this.pressed = false;
     this.clearChips();
-    this.scene.tweens.add({ targets: this, alpha: 0, duration: 120, onComplete: () => this.setVisible(false) });
+    this.scene.tweens.killTweensOf(this);
+    this.scene.tweens.add({
+      targets: this,
+      alpha: 0,
+      duration: 120,
+      onComplete: () => {
+        if (!this.showing) this.setVisible(false);
+      },
+    });
   }
 
   private autoResolve = false;
@@ -145,7 +181,7 @@ export class DialogueBox extends Phaser.GameObjects.Container {
   }
 
   private tap() {
-    if (!this.active || this.scene.time.now < this.readyAt) return;
+    if (!this.showing || this.scene.time.now < this.readyAt) return;
     if (this.chips.length) return;
     if (this.typing) {
       this.shown = this.full.length;
@@ -174,7 +210,7 @@ export class DialogueBox extends Phaser.GameObjects.Container {
   }
 
   private tick(dt: number) {
-    if (!this.active) return;
+    if (!this.showing) return;
     if (this.typing) {
       this.acc += (dt / 1000) * CHARS_PER_SEC;
       while (this.acc >= 1 && this.shown < this.full.length) {
@@ -208,6 +244,7 @@ export class DialogueBox extends Phaser.GameObjects.Container {
     this.arrow.setVisible(false);
     return new Promise((resolve) => {
       this.clearChips();
+      this.chipsReadyAt = this.scene.time.now + 300;
       const colW = 300;
       const rows = Math.ceil(choices.length / 2);
       choices.forEach((c, i) => {
@@ -239,9 +276,21 @@ export class DialogueBox extends Phaser.GameObjects.Container {
     const icon = this.scene.add.image(-w / 2 + 24, 0, 'props', `icon_${c.icon ?? 'pregunta'}`).setScale(2);
     const label = ptext(this.scene, -w / 2 + 52, 0, c.label, { color: COLORS.ink, shadow: false, origin: [0, 0.5] });
     const chip = this.scene.add.container(x, y, [g, icon, label]).setSize(w, h).setInteractive({ useHandCursor: true });
-    chip.on('pointerdown', () => chip.setScale(0.94));
-    chip.on('pointerout', () => chip.setScale(1));
-    chip.on('pointerup', onTap);
+    let down = false;
+    chip.on('pointerdown', () => {
+      if (this.scene.time.now < this.chipsReadyAt) return;
+      down = true;
+      chip.setScale(0.94);
+    });
+    chip.on('pointerout', () => {
+      down = false;
+      chip.setScale(1);
+    });
+    chip.on('pointerup', () => {
+      if (!down) return;
+      down = false;
+      onTap();
+    });
     return chip;
   }
 

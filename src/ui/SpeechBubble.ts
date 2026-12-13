@@ -29,6 +29,7 @@ export class SpeechBubble extends Phaser.GameObjects.Container {
     scene.add.existing(this);
     this.track();
     scene.events.on(Phaser.Scenes.Events.UPDATE, this.track, this);
+    this.once(Phaser.GameObjects.Events.DESTROY, () => scene.events.off(Phaser.Scenes.Events.UPDATE, this.track, this));
     scene.time.delayedCall(opts.ms ?? 1800 + text.length * 55, () => this.dismiss());
   }
 

@@ -40,15 +40,23 @@ export class Button extends Phaser.GameObjects.Container {
     }
     this.setSize(w, h);
     this.setInteractive({ useHandCursor: true });
+    // Solo cuenta un toque que empieza y termina en el botón: un dedo que se suelta encima tras tocar otra
+    // cosa (por ejemplo, la caja de diálogo) no lo activa.
+    let down = false;
     this.on('pointerdown', () => {
       if (!this.enabled) return;
+      down = true;
       this.setScale(0.92);
       audio.tap();
     });
-    this.on('pointerout', () => this.setScale(1));
-    this.on('pointerup', () => {
-      if (!this.enabled) return;
+    this.on('pointerout', () => {
+      down = false;
       this.setScale(1);
+    });
+    this.on('pointerup', () => {
+      this.setScale(1);
+      if (!this.enabled || !down) return;
+      down = false;
       onTap();
     });
     if (o.depth !== undefined) this.setDepth(o.depth);

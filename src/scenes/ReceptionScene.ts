@@ -210,7 +210,7 @@ export class ReceptionScene extends Phaser.Scene {
     this.lumiGlow.setPosition(this.lumi.x + (faceLeft ? -8 : 8), this.lumi.y - 26).setDepth(this.lumi.depth - 1);
     this.drawBeam();
 
-    if (this.busy || this.box.active || this.inv.opened) return;
+    if (this.busy || this.box.showing || this.inv.opened) return;
     const goal = this.goal();
     const level = this.hints.update(dt, goal);
     if (level > this.hintShown) this.showHint(level, goal);
@@ -285,7 +285,7 @@ export class ReceptionScene extends Phaser.Scene {
   // ---------- Interacciones ----------
 
   private tapThing(th: Thing) {
-    if (this.busy || this.box.active || this.inv.opened) return;
+    if (this.busy || this.box.showing || this.inv.opened) return;
     const img = this.things.get(th.id)!;
     const baseY = th.oy === 0 ? WALL_H + 30 : th.y + 4;
     this.approach(th.x, baseY, async () => {
@@ -314,7 +314,7 @@ export class ReceptionScene extends Phaser.Scene {
   }
 
   private tapWitness(w: string) {
-    if (this.busy || this.box.active || this.inv.opened) return;
+    if (this.busy || this.box.showing || this.inv.opened) return;
     const spr = this.witnesses.get(w)!;
     this.approach(spr.x, spr.y + 26, async () => {
       this.dir = 'up';
@@ -516,7 +516,7 @@ export class ReceptionScene extends Phaser.Scene {
   }
 
   private askLumi() {
-    if (this.busy || this.box.active) return;
+    if (this.busy || this.box.showing) return;
     squash(this, this.lumi, 0.15);
     const goal = this.goal();
     if (!goal) {
@@ -582,7 +582,7 @@ export class ReceptionScene extends Phaser.Scene {
   private witnessTic() {
     const w = Phaser.Utils.Array.GetRandom([...this.witnesses.keys()]);
     const spr = this.witnesses.get(w);
-    if (!spr || this.box.active) return;
+    if (!spr || this.box.showing) return;
     spr.play(`${w}_tic`);
     spr.once(Phaser.Animations.Events.ANIMATION_COMPLETE, () => spr.play(`${w}_idle`));
   }
@@ -605,7 +605,7 @@ export class ReceptionScene extends Phaser.Scene {
   }
 
   private leave() {
-    if (this.box.active) return;
+    if (this.box.showing) return;
     goTo(this, 'Map');
   }
 
