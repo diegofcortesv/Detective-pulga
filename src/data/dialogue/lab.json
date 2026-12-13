@@ -1,0 +1,126 @@
+{
+ "id": "lab",
+ "entry": [
+  {
+   "if": {
+    "not": {
+     "flag": "lab_intro"
+    }
+   },
+   "node": "intro"
+  },
+  {
+   "node": "puerta"
+  }
+ ],
+ "nodes": {
+  "intro": {
+   "say": [
+    {
+     "who": "lumi",
+     "face": "asustada",
+     "text": "¡Qué lugar! Frascos, burbujas y sombras."
+    },
+    {
+     "who": "pulguita",
+     "face": "pensativa",
+     "text": "Esa puerta del fondo tiene tres luces apagadas."
+    },
+    {
+     "who": "lumi",
+     "face": "sospechosa",
+     "text": "Y la mesa tiene recetas de pociones."
+    }
+   ],
+   "set": {
+    "lab_intro": true
+   }
+  },
+  "mesa": {
+   "if": {
+    "not": {
+     "flag": "pociones_listas"
+    }
+   },
+   "else": "mesa_lista",
+   "say": [
+    {
+     "who": "lumi",
+     "face": "feliz",
+     "text": "Cada poción enciende una luz de la puerta."
+    }
+   ],
+   "action": "pociones"
+  },
+  "mesa_lista": {
+   "say": [
+    {
+     "who": "pulguita",
+     "face": "feliz",
+     "text": "Las tres pociones están listas."
+    }
+   ]
+  },
+  "puerta": {
+   "if": {
+    "flag": "pociones_listas"
+   },
+   "else": "puerta_cerrada",
+   "say": [
+    {
+     "who": "pulguita",
+     "face": "sospechosa",
+     "text": "¡Se abrió! Hay algo en el piso."
+    },
+    {
+     "who": "lumi",
+     "face": "sospechosa",
+     "text": "Un botón azul... como el ojo de Puntadas."
+    },
+    {
+     "who": "pulguita",
+     "face": "feliz",
+     "text": "Ya sé dónde buscarla: en el pasillo, esta noche."
+    }
+   ],
+   "give": [
+    "boton"
+   ],
+   "reward": {
+    "id": "lab_puerta",
+    "n": 4
+   },
+   "set": {
+    "laboratorio_resuelto": true
+   },
+   "action": "salir_lab"
+  },
+  "puerta_cerrada": {
+   "say": [
+    {
+     "who": "pulguita",
+     "face": "pensativa",
+     "text": "Cerrada. Las tres luces siguen apagadas."
+    }
+   ]
+  },
+  "frascos": {
+   "say": [
+    {
+     "who": "lumi",
+     "face": "feliz",
+     "text": "Burbujas rosadas. ¡Huele a chicle!"
+    }
+   ]
+  },
+  "globo": {
+   "say": [
+    {
+     "who": "pulguita",
+     "face": "pensativa",
+     "text": "Un mapa con una estrella en el hotel."
+    }
+   ]
+  }
+ }
+}

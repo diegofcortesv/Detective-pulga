@@ -52,6 +52,10 @@
     "nota": {
       "name": "Mensaje de Puntadas",
       "desc": "HOLA DETECTIVE. TE ESPERO ESTA NOCHE."
+    },
+    "boton": {
+      "name": "Botón azul",
+      "desc": "Estaba en el laboratorio. Es igual al ojo de Puntadas."
     }
   },
   "hints": {
@@ -82,6 +86,10 @@
     "puerta": [
       "Algo se ríe detrás de la puerta.",
       "Toca la puerta del pasillo."
+    ],
+    "piano": [
+      "El piano suena solo. Qué raro...",
+      "Toca el piano grande del fondo."
     ]
   },
   "accuse": {
@@ -143,5 +151,25 @@
     "title": "Fin del capítulo 1",
     "body": "Puntadas escapó por debajo del piano...",
     "next": "Continuará: el laboratorio secreto"
+  },
+  "lab": {
+    "title": "Laboratorio secreto",
+    "back": "Subir",
+    "hintTable": "Toca la mesa de las pociones.",
+    "hintDoor": "Las tres luces brillan. ¡Toca la puerta!"
+  },
+  "potion": {
+    "title": "Pociones",
+    "round": "Poción {n} de 3",
+    "goal": "Llena la probeta hasta {f}",
+    "howto": "Arrastra una taza a la probeta.",
+    "check": "Listo",
+    "empty": "Vaciar",
+    "right": "¡Poción perfecta! Se encendió una luz.",
+    "low": "Falta un poquito. Mira la marca.",
+    "high": "Te pasaste un poquito. Vacía y prueba otra vez.",
+    "spill": "¡Pum! Se rebosó. Vamos de nuevo.",
+    "hint": "Cada raya es 1/8. Cuenta las rayas hasta la marca.",
+    "done": "¡Las tres luces están encendidas!"
   }
 }

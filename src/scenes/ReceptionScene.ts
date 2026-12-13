@@ -398,6 +398,11 @@ export class ReceptionScene extends Phaser.Scene {
         this.registry.set('receptionSpawn', { x: this.pul.x, y: this.pul.y });
         goTo(this, 'Cesar');
         break;
+      case 'laboratorio':
+        this.registry.set('receptionSpawn', { x: this.pul.x, y: this.pul.y });
+        audio.piano(2);
+        goTo(this, 'Lab');
+        break;
       case 'noche':
         this.registry.set('receptionSpawn', { x: 110, y: 230 });
         audio.stopMusic();
@@ -603,7 +608,10 @@ export class ReceptionScene extends Phaser.Scene {
     if (!s.flag('intro_vista')) {
       this.lumi.play('lumi_talk_right');
       await this.runDialogue('intro', null, { x: this.pul.x, y: this.pul.y - 60 });
-    } else if (s.flag('terminal_resuelta') && !s.flag('aviso_noche')) {
+    } else if (s.flag('terminal_resuelta') && !s.flag('laboratorio_resuelto') && !s.flag('aviso_piano')) {
+      audio.piano(0);
+      await this.runDialogue('objetos', 'aviso_piano', { x: this.pul.x, y: this.pul.y - 60 });
+    } else if (s.flag('laboratorio_resuelto') && !s.flag('aviso_noche')) {
       audio.giggle();
       await this.runDialogue('objetos', 'aviso_noche', { x: this.pul.x, y: this.pul.y - 60 });
     } else if (s.flag('noche_superada') && !s.flag('final_visto')) {

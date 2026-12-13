@@ -18,6 +18,7 @@ export function currentGoal(s: DialogueContext): Goal | null {
   if (!s.flag('bruno_confeso')) return { id: 'acusar', target: 'bruno' };
   if (!s.hasItem('postit')) return { id: 'postit', target: 'postit' };
   if (!s.flag('terminal_resuelta')) return { id: 'pc', target: 'pc' };
+  if (!s.flag('laboratorio_resuelto')) return { id: 'piano', target: 'piano' };
   if (!s.flag('noche_superada')) return { id: 'puerta', target: 'puerta' };
   return null;
 }

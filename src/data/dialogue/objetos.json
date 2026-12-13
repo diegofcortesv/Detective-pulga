@@ -95,7 +95,7 @@
      "flag": "piano_visto"
     }
    },
-   "else": "piano_otra",
+   "else": "piano_trampilla",
    "say": [
     {
      "who": "lumi",
@@ -327,6 +327,9 @@
      },
      {
       "flag": "bruno_confeso"
+     },
+     {
+      "flag": "laboratorio_resuelto"
      }
     ]
    },
@@ -364,7 +367,7 @@
     {
      "who": "pulguita",
      "face": "sospechosa",
-     "text": "Puntadas nos espera esta noche. En el pasillo."
+     "text": "Es Puntadas. Vamos a la puerta del pasillo."
     }
    ],
    "set": {
@@ -381,23 +384,66 @@
     {
      "who": "pulguita",
      "face": "sospechosa",
-     "text": "Puntadas se escondió debajo del piano."
+     "text": "Puntadas huyó, pero dejó muchas pistas."
     },
     {
      "who": "lumi",
-     "face": "asustada",
-     "text": "¿Debajo del piano? ¿Qué hay ahí?"
-    },
-    {
-     "who": "pulguita",
      "face": "feliz",
-     "text": "Una puerta secreta. ¡Ese es nuestro próximo caso!"
+     "text": "¡Ese es nuestro próximo caso!"
     }
    ],
    "set": {
     "final_visto": true
    },
    "action": "fin"
+  },
+  "piano_trampilla": {
+   "if": {
+    "all": [
+     {
+      "flag": "terminal_resuelta"
+     },
+     {
+      "not": {
+       "flag": "laboratorio_resuelto"
+      }
+     }
+    ]
+   },
+   "else": "piano_otra",
+   "say": [
+    {
+     "who": "pulguita",
+     "face": "sospechosa",
+     "text": "Debajo del piano hay una trampilla."
+    },
+    {
+     "who": "lumi",
+     "face": "asustada",
+     "text": "¿Un laboratorio secreto? ¡Bajemos con cuidado!"
+    }
+   ],
+   "set": {
+    "trampilla_vista": true
+   },
+   "action": "laboratorio"
+  },
+  "aviso_piano": {
+   "say": [
+    {
+     "who": "lumi",
+     "face": "asustada",
+     "text": "¡El piano sonó solito otra vez!"
+    },
+    {
+     "who": "pulguita",
+     "face": "pensativa",
+     "text": "El mensaje y la música... Revisemos el piano."
+    }
+   ],
+   "set": {
+    "aviso_piano": true
+   }
   }
  }
 }

@@ -12,7 +12,7 @@ const ctxOf = (flags: string[] = [], items: string[] = []): DialogueContext => (
   hasItem: (i) => items.includes(i),
 });
 
-const ACTIONS = ['acusar', 'terminal', 'noche', 'fin'];
+const ACTIONS = ['acusar', 'terminal', 'noche', 'fin', 'laboratorio', 'pociones', 'salir_lab'];
 const dir = path.resolve(__dirname, '../src/data/dialogue');
 const files = fs.readdirSync(dir).map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) as DialogueFile);
 
@@ -62,6 +62,19 @@ describe('archivos de diálogo', () => {
     expect(new DialogueRunner(obj, ctxOf()).open('pc')!.id).toBe('pc_sin');
   });
 
+  it('el laboratorio va antes de la noche', () => {
+    const obj = files.find((f) => f.id === 'objetos')!;
+    const caso = ['terminal_resuelta', 'bruno_confeso', 'piano_visto'];
+    expect(new DialogueRunner(obj, ctxOf(['piano_visto'])).open('piano')!.id).toBe('piano_otra');
+    expect(new DialogueRunner(obj, ctxOf(caso)).open('piano')!.node.action).toBe('laboratorio');
+    expect(new DialogueRunner(obj, ctxOf(caso)).open('puerta_b')!.id).toBe('puerta_no');
+    expect(new DialogueRunner(obj, ctxOf([...caso, 'laboratorio_resuelto'])).open('piano')!.id).toBe('piano_otra');
+    expect(new DialogueRunner(obj, ctxOf([...caso, 'laboratorio_resuelto'])).open('puerta_b')!.node.action).toBe('noche');
+    const lab = files.find((f) => f.id === 'lab')!;
+    expect(new DialogueRunner(lab, ctxOf()).open('puerta')!.id).toBe('puerta_cerrada');
+    expect(new DialogueRunner(lab, ctxOf(['pociones_listas'])).open('puerta')!.node.give).toContain('boton');
+  });
+
   it('la entrada de Bruno cambia tras confesar', () => {
     const bruno = files.find((f) => f.id === 'bruno')!;
     expect(new DialogueRunner(bruno, ctxOf(['bruno_confeso'])).start()!.id).toBe('post');
@@ -80,7 +93,10 @@ describe('caso y pistas', () => {
     expect(currentGoal(ctxOf())!.target).toBe('vitrina');
     expect(currentGoal(ctxOf(['vitrina_vista', 'reloj_visto', 'hablo_bruno']))!.target).toBe('nora');
     expect(currentGoal(ctxOf(['vitrina_vista', 'reloj_visto', 'hablo_bruno', 'hablo_nora', 'hablo_teo']))!.id).toBe('acusar');
-    const all = ['vitrina_vista', 'reloj_visto', 'hablo_bruno', 'hablo_nora', 'hablo_teo', 'bruno_confeso', 'terminal_resuelta', 'noche_superada'];
+    const mid = ['vitrina_vista', 'reloj_visto', 'hablo_bruno', 'hablo_nora', 'hablo_teo', 'bruno_confeso', 'terminal_resuelta'];
+    expect(currentGoal(ctxOf(mid, ['postit']))!.id).toBe('piano');
+    expect(currentGoal(ctxOf([...mid, 'laboratorio_resuelto'], ['postit']))!.id).toBe('puerta');
+    const all = [...mid, 'laboratorio_resuelto', 'noche_superada'];
     expect(currentGoal(ctxOf(all, ['postit']))).toBeNull();
   });
 

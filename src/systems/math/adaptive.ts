@@ -4,6 +4,9 @@
  */
 import { MAX_LEVEL, MIN_LEVEL, type Topic } from './generators';
 
+/** Temas que se miden: los de los generadores más fracciones (pociones) y reglas numéricas (puntería). */
+export type SkillTopic = Topic | 'fracciones' | 'reglas';
+
 export interface TopicState {
   level: number;
   correct: number;
@@ -29,15 +32,15 @@ export const newTopicState = (level = 1): TopicState => ({ level, correct: 0, to
 export class AdaptiveMath {
   constructor(private readonly state: Record<string, TopicState>) {}
 
-  get(topic: Topic): TopicState {
+  get(topic: SkillTopic): TopicState {
     return (this.state[topic] ??= newTopicState());
   }
 
-  level(topic: Topic): number {
+  level(topic: SkillTopic): number {
     return this.get(topic).level;
   }
 
-  record(topic: Topic, ok: boolean, ms: number): RecordResult {
+  record(topic: SkillTopic, ok: boolean, ms: number): RecordResult {
     const s = this.get(topic);
     const res: RecordResult = { levelUp: false, levelDown: false, offerHint: false };
     s.total++;
