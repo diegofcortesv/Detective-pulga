@@ -84,6 +84,13 @@ export class InventoryBar extends Phaser.GameObjects.Container {
     if (!this.isOpen) this.closeModal();
   }
 
+  /** Tocar fuera cierra la barra (salvo que se esté eligiendo evidencia o mirando una pista). */
+  closeIfIdle(): boolean {
+    if (!this.isOpen || this.presenting || this.modal) return false;
+    this.toggle(false);
+    return true;
+  }
+
   get opened() {
     return this.isOpen || !!this.modal;
   }

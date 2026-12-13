@@ -50,14 +50,14 @@ const THINGS: Thing[] = [
   { id: 'ventana', frame: 'ventana', x: 150, y: 20, oy: 0, depth: 2 },
   { id: 'cuadro', frame: 'cuadro', x: 250, y: 34, oy: 0, node: 'cuadro', depth: 2 },
   { id: 'reloj', frame: 'reloj', x: 336, y: 28, oy: 0, node: 'reloj', depth: 2, pad: 8 },
-  { id: 'vitrina', frame: 'vitrina', x: 420, y: 196, block: [56, 20], node: 'vitrina' },
-  { id: 'planta', frame: 'planta', x: 476, y: 176, block: [28, 14], node: 'planta' },
-  { id: 'mostrador', frame: 'mostrador', x: 610, y: 206, block: [190, 26] },
+  { id: 'vitrina', frame: 'vitrina', x: 420, y: 196, block: [56, 34], node: 'vitrina' },
+  { id: 'planta', frame: 'planta', x: 476, y: 176, block: [28, 20], node: 'planta' },
+  { id: 'mostrador', frame: 'mostrador', x: 610, y: 206, block: [190, 46] },
   { id: 'lampara', frame: 'lampara', x: 556, y: 134, node: 'lampara', depth: 207, pad: 6 },
   { id: 'pc', frame: 'pc', x: 626, y: 136, node: 'pc', depth: 207 },
   { id: 'postit', frame: 'postit', x: 664, y: 100, oy: 0.5, node: 'postit', depth: 208, pad: 14 },
-  { id: 'sofa', frame: 'sofa', x: 740, y: 214, block: [90, 18] },
-  { id: 'piano', frame: 'piano', x: 884, y: 232, block: [120, 26], node: 'piano' },
+  { id: 'sofa', frame: 'sofa', x: 740, y: 214, block: [90, 34] },
+  { id: 'piano', frame: 'piano', x: 884, y: 232, block: [120, 50], node: 'piano' },
 ];
 
 const WITNESS_POS: Record<string, { x: number; y: number }> = {
@@ -141,7 +141,8 @@ export class ReceptionScene extends Phaser.Scene {
     new Button(this, GAME_W - 34, 30, '', () => this.leave(), { icon: 'icon_mapa', w: 52, fill: COLORS.cream, depth: 9100 }).setScrollFactor(0);
 
     this.input.on('pointerup', (p: Phaser.Input.Pointer, over: Phaser.GameObjects.GameObject[]) => {
-      if (over.length || this.busy || this.inv.opened) return;
+      if (over.length || this.busy) return;
+      if (this.inv.closeIfIdle() || this.inv.opened) return;
       this.walkTo(p.worldX, p.worldY);
     });
 
