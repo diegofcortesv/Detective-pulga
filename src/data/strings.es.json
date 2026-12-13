@@ -130,7 +130,14 @@
     "lampara_luna": "Lámpara luna",
     "poster": "Póster estrella",
     "placeShort": "Poner",
-    "placeWall": "Toca la pared para ponerlo"
+    "placeWall": "Toca la pared para ponerlo",
+    "globo": "Globo terráqueo",
+    "cuadro": "Cuadro",
+    "palma": "Palma",
+    "lampara_pie": "Lámpara de pie",
+    "estante": "Biblioteca",
+    "alfombra": "Alfombra rosa",
+    "sofa": "Sofá rosa"
   },
   "end": {
     "title": "Fin del capítulo 1",

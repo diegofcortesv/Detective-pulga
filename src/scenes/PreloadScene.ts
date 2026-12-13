@@ -30,6 +30,9 @@ export class PreloadScene extends Phaser.Scene {
     this.load.atlas('chars', `${base}chars.png`, `${base}chars.json`);
     this.load.atlas('portraits', `${base}portraits.png`, `${base}portraits.json`);
     this.load.atlas('props', `${base}props.png`, `${base}props.json`);
+    this.load.atlas('interiors', `${base}interiors.png`, `${base}interiors.json`);
+    for (const t of ['piso_hotel', 'piso_lab', 'piso_guarida', 'zocalo_hotel', 'zocalo_lab', 'zocalo_guarida'])
+      this.load.image(`t_${t}`, `${base}tiles/${t}.png`);
     this.load.image('font', `${base}font.png`);
     this.load.json('fontmeta', `${base}font.json`);
     this.load.json('anims', `${base}anims.json`);

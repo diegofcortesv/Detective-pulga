@@ -9,7 +9,7 @@ import { t } from '../systems/strings';
 import { Button } from '../ui/Button';
 import { goTo, sparkle } from '../ui/fx';
 import { ptext } from '../ui/text';
-import { receptionTexture, WALL_H } from './art/backdrops';
+import { ROOMS, roomTexture, WALL_H } from './art/backdrops';
 
 const HALF_ANGLE = 0.38;
 const ORIGIN = { x: GAME_W / 2, y: GAME_H - 58 };
@@ -74,12 +74,14 @@ export class FlashlightScene extends Phaser.Scene {
     this.cameras.main.fadeIn(400, 0, 0, 0);
     audio.playMusic('noche');
 
-    this.add.image(0, 0, receptionTexture(this, 'hall', GAME_W / 2, GAME_H / 2, true)).setOrigin(0).setScale(2);
+    this.add.image(0, 0, roomTexture(this, 'hall', GAME_W / 2, GAME_H / 2, ROOMS.pasillo)).setOrigin(0).setScale(2);
     // decorado del pasillo
     this.add.image(320, WALL_H + 2, 'props', 'puerta').setScale(2).setOrigin(0.5, 1).setTint(0x8a7aa8);
     this.add.image(150, 30, 'props', 'cuadro').setScale(2).setOrigin(0.5, 0).setTint(0x8a7aa8);
     this.add.image(490, 30, 'props', 'cuadro').setScale(2).setOrigin(0.5, 0).setTint(0x8a7aa8).setFlipX(true);
-    this.add.image(560, 176, 'props', 'planta').setScale(2).setOrigin(0.5, 1).setTint(0x8a7aa8);
+    this.add.image(570, 180, 'interiors', 'palma').setScale(2).setOrigin(0.5, 1).setTint(0x8a7aa8);
+    this.add.image(84, 170, 'interiors', 'lampara_pie').setScale(2).setOrigin(0.5, 1).setTint(0x6a5a88);
+    this.add.image(230, 172, 'interiors', 'estante_libros').setScale(2).setOrigin(0.5, 1).setTint(0x6a5a88);
 
     this.pun = this.add.sprite(SPAWNS[0].x, SPAWNS[0].y, 'chars', 'puntadas/down_0').setScale(2).setOrigin(0.5, 1).setDepth(10);
     this.pun.play('puntadas_walk');

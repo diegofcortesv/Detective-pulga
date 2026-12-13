@@ -1,0 +1,39 @@
+{
+  "_comment": "Recortes del paquete Modern Interiors (LimeZu, versión gratuita, uso no comercial). Coordenadas en tiles de 16 px: [x, y, ancho, alto]. 'trim' recorta el borde transparente. 'recolor' cambia el tono de los píxeles cuyo matiz cae en 'from' (grados) al matiz 'to', con saturación opcional; así el hotel queda rosa y el laboratorio violeta.",
+  "sheets": {
+    "int": "public/assets/third_party/modern_interiors_free/Interiors_free_16x16.png",
+    "rb": "public/assets/third_party/modern_interiors_free/Room_Builder_free_16x16.png"
+  },
+  "frames": {
+    "palma": { "sheet": "int", "rect": [10, 44, 2, 3], "trim": true },
+    "planta_mini": { "sheet": "int", "rect": [0, 49, 1, 1], "trim": true },
+    "sofa_rosa": { "sheet": "int", "rect": [8, 18, 2, 2], "trim": true, "recolor": [{ "from": [330, 25], "to": 328, "sat": 0.55 }] },
+    "sofa_lila": { "sheet": "int", "rect": [1, 72, 3, 2], "trim": true, "recolor": [{ "from": [0, 360], "to": 268, "sat": 0.28 }] },
+    "alfombra_rosa": { "sheet": "int", "rect": [7, 15, 4, 3], "trim": true, "recolor": [{ "from": [330, 25], "to": 330, "sat": 0.5 }] },
+    "estante_libros": { "sheet": "int", "rect": [5, 14, 2, 2], "trim": true },
+    "lampara_pie": { "sheet": "int", "rect": [12, 53, 1, 3], "trim": true, "recolor": [{ "from": [180, 260], "to": 325, "sat": 0.6 }] },
+    "lampara_mesa": { "sheet": "int", "rect": [14, 51, 1, 2], "trim": true, "recolor": [{ "from": [330, 25], "to": 325, "sat": 0.6 }] },
+    "ventana_cortinas": { "sheet": "int", "rect": [4, 24, 2, 2], "trim": true, "recolor": [{ "from": [20, 50], "to": 330, "sat": 0.35 }] },
+    "cuadro_a": { "sheet": "int", "rect": [0, 70, 1, 2], "trim": true },
+    "cuadro_b": { "sheet": "int", "rect": [1, 70, 1, 2], "trim": true },
+    "cuadro_c": { "sheet": "int", "rect": [2, 70, 1, 2], "trim": true },
+    "chimenea": { "sheet": "int", "rect": [4, 68, 2, 3], "trim": true },
+    "espejo": { "sheet": "int", "rect": [3, 66, 1, 2], "trim": true },
+    "frasco_a": { "sheet": "int", "rect": [0, 66, 1, 2], "trim": true },
+    "frasco_b": { "sheet": "int", "rect": [1, 66, 1, 2], "trim": true },
+    "frasco_c": { "sheet": "int", "rect": [2, 66, 1, 2], "trim": true },
+    "frasco_d": { "sheet": "int", "rect": [0, 68, 1, 2], "trim": true },
+    "frasco_e": { "sheet": "int", "rect": [1, 68, 1, 2], "trim": true },
+    "frasco_f": { "sheet": "int", "rect": [2, 68, 1, 2], "trim": true },
+    "estante_botellas": { "sheet": "int", "rect": [10, 68, 2, 2], "trim": true },
+    "globo": { "sheet": "int", "rect": [12, 66, 1, 2], "trim": true },
+    "mapa_mundo": { "sheet": "int", "rect": [10, 66, 2, 2], "trim": true },
+    "puerta_madera": { "sheet": "int", "rect": [11, 24, 2, 2], "trim": true },
+    "piso_hotel": { "sheet": "rb", "rect": [11, 7, 3, 2], "recolor": [{ "from": [20, 80], "to": 322, "sat": 0.42 }] },
+    "piso_lab": { "sheet": "rb", "rect": [11, 9, 3, 2], "recolor": [{ "from": [140, 220], "to": 272, "sat": 0.38 }] },
+    "piso_guarida": { "sheet": "rb", "rect": [11, 13, 3, 2], "recolor": [{ "from": [0, 60], "to": 345, "sat": 0.38, "light": 0.18 }] },
+    "zocalo_hotel": { "sheet": "rb", "rect": [1, 11, 1, 2], "recolor": [{ "from": [10, 60], "to": 340, "sat": 0.35 }] },
+    "zocalo_lab": { "sheet": "rb", "rect": [1, 13, 1, 2] },
+    "zocalo_guarida": { "sheet": "rb", "rect": [1, 9, 1, 2], "recolor": [{ "from": [140, 200], "to": 268, "sat": 0.4 }] }
+  }
+}

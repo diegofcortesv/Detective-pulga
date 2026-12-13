@@ -15,7 +15,7 @@ import { goTo, sparkle, squash, twinkle } from '../ui/fx';
 import { InventoryBar } from '../ui/InventoryBar';
 import { SpeechBubble } from '../ui/SpeechBubble';
 import { ptext } from '../ui/text';
-import { receptionTexture, WALL_H } from './art/backdrops';
+import { ROOMS, roomTexture, WALL_H } from './art/backdrops';
 import intro from '../data/dialogue/intro.json';
 import objetos from '../data/dialogue/objetos.json';
 import bruno from '../data/dialogue/bruno.json';
@@ -30,6 +30,8 @@ const FLOOR_BOTTOM = GAME_H - 8;
 
 interface Thing {
   id: string;
+  /** Atlas del que sale el dibujo: 'props' (arte propio) o 'interiors' (paquete Modern Interiors). */
+  atlas?: string;
   frame: string;
   x: number;
   y: number;
@@ -45,19 +47,25 @@ interface Thing {
 }
 
 const THINGS: Thing[] = [
-  { id: 'alfombra', frame: 'alfombra', x: 760, y: 296, oy: 0.5, depth: 1 },
+  { id: 'alfombra', atlas: 'interiors', frame: 'alfombra_rosa', x: 760, y: 300, oy: 0.5, depth: 1 },
   { id: 'puerta', frame: 'puerta', x: 56, y: WALL_H + 2, node: 'puerta', depth: 2 },
+  { id: 'palma', atlas: 'interiors', frame: 'palma', x: 104, y: 178, block: [24, 14] },
   { id: 'ventana', frame: 'ventana', x: 150, y: 20, oy: 0, depth: 2 },
-  { id: 'cuadro', frame: 'cuadro', x: 250, y: 34, oy: 0, node: 'cuadro', depth: 2 },
-  { id: 'reloj', frame: 'reloj', x: 336, y: 28, oy: 0, node: 'reloj', depth: 2, pad: 8 },
-  { id: 'vitrina', frame: 'vitrina', x: 420, y: 196, block: [56, 34], node: 'vitrina' },
-  { id: 'planta', frame: 'planta', x: 476, y: 176, block: [28, 20], node: 'planta' },
+  { id: 'cuadro', frame: 'cuadro', x: 226, y: 34, oy: 0, node: 'cuadro', depth: 2 },
+  { id: 'reloj', frame: 'reloj', x: 300, y: 28, oy: 0, node: 'reloj', depth: 2, pad: 8 },
+  { id: 'estante', atlas: 'interiors', frame: 'estante_libros', x: 362, y: 160, block: [60, 14] },
+  { id: 'vitrina', frame: 'vitrina', x: 430, y: 196, block: [56, 34], node: 'vitrina' },
+  { id: 'planta', frame: 'planta', x: 482, y: 176, block: [28, 20], node: 'planta' },
   { id: 'mostrador', frame: 'mostrador', x: 610, y: 206, block: [190, 46] },
   { id: 'lampara', frame: 'lampara', x: 556, y: 134, node: 'lampara', depth: 207, pad: 6 },
   { id: 'pc', frame: 'pc', x: 626, y: 136, node: 'pc', depth: 207 },
   { id: 'postit', frame: 'postit', x: 664, y: 100, oy: 0.5, node: 'postit', depth: 208, pad: 14 },
-  { id: 'sofa', frame: 'sofa', x: 740, y: 214, block: [90, 34] },
-  { id: 'piano', frame: 'piano', x: 884, y: 232, block: [120, 50], node: 'piano' },
+  { id: 'planta_mini', atlas: 'interiors', frame: 'planta_mini', x: 684, y: 136, depth: 207 },
+  { id: 'cuadro_a', atlas: 'interiors', frame: 'cuadro_a', x: 724, y: 40, oy: 0, depth: 2 },
+  { id: 'cuadro_b', atlas: 'interiors', frame: 'cuadro_c', x: 764, y: 40, oy: 0, depth: 2 },
+  { id: 'sofa', atlas: 'interiors', frame: 'sofa_rosa', x: 744, y: 206, block: [60, 30] },
+  { id: 'lampara_pie', atlas: 'interiors', frame: 'lampara_pie', x: 800, y: 196, block: [20, 12] },
+  { id: 'piano', frame: 'piano', x: 890, y: 232, block: [120, 50], node: 'piano' },
 ];
 
 const WITNESS_POS: Record<string, { x: number; y: number }> = {
@@ -106,7 +114,7 @@ export class ReceptionScene extends Phaser.Scene {
     this.witnesses.clear();
     this.cameras.main.fadeIn(300, 27, 16, 48);
     audio.playMusic('hotel');
-    const bg = receptionTexture(this, 'reception', WORLD_W / S, GAME_H / S);
+    const bg = roomTexture(this, 'reception', WORLD_W / S, GAME_H / S, ROOMS.hotel);
     this.add.image(0, 0, bg).setOrigin(0).setScale(S).setDepth(0);
     this.cameras.main.setBounds(0, 0, WORLD_W, GAME_H);
 
@@ -155,7 +163,7 @@ export class ReceptionScene extends Phaser.Scene {
   // ---------- Construcción ----------
 
   private placeThing(th: Thing) {
-    const img = this.add.image(th.x, th.y, 'props', th.frame).setScale(S).setOrigin(0.5, th.oy ?? 1);
+    const img = this.add.image(th.x, th.y, th.atlas ?? 'props', th.frame).setScale(S).setOrigin(0.5, th.oy ?? 1);
     img.setDepth(th.depth ?? th.y);
     this.things.set(th.id, img);
     if (th.block) {

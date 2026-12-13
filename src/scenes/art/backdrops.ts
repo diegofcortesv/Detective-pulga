@@ -1,6 +1,7 @@
 /**
- * Fondos dibujados por código en la grilla de 16 px. Son provisionales (ver TODO-ASSETS.md): cuando llegue el
- * paquete de interiores se reemplazan por tilemaps con sus tiles recoloreados.
+ * Fondos de los cuartos. El piso y el zócalo son tiles del paquete Modern Interiors recoloreados
+ * (`npm run sprites` los genera en public/assets/gen/tiles/); el papel tapiz de arriba se dibuja por código
+ * porque la versión gratuita del paquete solo trae paredes lisas.
  */
 import Phaser from 'phaser';
 import { TILE } from '../../config';
@@ -53,6 +54,57 @@ export function receptionTexture(scene: Phaser.Scene, key: string, w: number, h:
   g.fillStyle(0x1b1030, dark ? 0.3 : 0.08).fillRect(0, WALL + 3, w, 2);
   g.generateTexture(key, w, h);
   g.destroy();
+  return key;
+}
+
+export interface RoomStyle {
+  /** Clave de la textura del piso (tile repetible del paquete). */
+  floor: string;
+  /** Clave del zócalo (tile de 16x32 con moldura y guardaescoba). */
+  wainscot: string;
+  wallA: number;
+  wallB: number;
+  motif: number;
+  /** Oscurece todo para la versión nocturna. */
+  dark?: boolean;
+}
+
+export const ROOMS: Record<string, RoomStyle> = {
+  hotel: { floor: 't_piso_hotel', wainscot: 't_zocalo_hotel', wallA: 0xf3a6c8, wallB: 0xeb98bf, motif: 0xffd966 },
+  pasillo: { floor: 't_piso_hotel', wainscot: 't_zocalo_hotel', wallA: 0xf3a6c8, wallB: 0xeb98bf, motif: 0xffd966, dark: true },
+  lab: { floor: 't_piso_lab', wainscot: 't_zocalo_lab', wallA: 0x5e4a8a, wallB: 0x56427f, motif: 0x7df9d0 },
+  guarida: { floor: 't_piso_guarida', wainscot: 't_zocalo_guarida', wallA: 0xc9b4f4, wallB: 0xbba4ec, motif: 0xffffff },
+};
+
+/**
+ * Cuarto a media resolución (se dibuja a escala 2): papel tapiz con rayas y motivos, zócalo del paquete y piso
+ * del paquete repetido. Si faltan los tiles generados, cae al fondo dibujado por código.
+ */
+export function roomTexture(scene: Phaser.Scene, key: string, w: number, h: number, style: RoomStyle) {
+  if (scene.textures.exists(key)) return key;
+  if (!scene.textures.exists(style.floor) || !scene.textures.exists(style.wainscot)) return receptionTexture(scene, key, w, h, style.dark);
+  const rt = scene.make.renderTexture({ width: w, height: h }, false);
+  const g = scene.make.graphics({}, false);
+  const T = TILE / 2;
+  for (let x = 0; x < w; x += T) g.fillStyle((x / T) % 2 ? style.wallA : style.wallB, 1).fillRect(x, 0, T, WALL);
+  for (let y = 9; y < WALL - 34; y += 12)
+    for (let x = (y / 12) % 2 ? 8 : 0; x < w; x += 16) {
+      g.fillStyle(style.motif, 0.7).fillRect(x + 3, y, 1, 1);
+      g.fillStyle(style.motif, 0.45).fillRect(x + 2, y + 1, 3, 1).fillRect(x + 3, y + 2, 1, 1);
+    }
+  g.fillStyle(0x000000, 0.25).fillRect(0, 0, w, 3);
+  rt.draw(g);
+  const wain = scene.make.tileSprite({ x: 0, y: WALL - 32, width: w, height: 32, key: style.wainscot, origin: { x: 0, y: 0 } }, false);
+  rt.draw(wain);
+  const floor = scene.make.tileSprite({ x: 0, y: WALL, width: w, height: h - WALL, key: style.floor, origin: { x: 0, y: 0 } }, false);
+  rt.draw(floor);
+  const sh = scene.make.graphics({}, false);
+  sh.fillStyle(0x1b1030, 0.22).fillRect(0, WALL, w, 3);
+  sh.fillStyle(0x1b1030, 0.1).fillRect(0, WALL + 3, w, 2);
+  if (style.dark) sh.fillStyle(0x0c0620, 0.62).fillRect(0, 0, w, h);
+  rt.draw(sh);
+  rt.saveTexture(key);
+  [g, wain, floor, sh].forEach((o) => o.destroy());
   return key;
 }
 

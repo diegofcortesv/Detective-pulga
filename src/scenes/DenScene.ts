@@ -8,18 +8,36 @@ import { CrystalCounter } from '../ui/CrystalCounter';
 import { goTo, sparkle, squash } from '../ui/fx';
 import { SpeechBubble } from '../ui/SpeechBubble';
 import { ptext } from '../ui/text';
-import { denTexture } from './art/backdrops';
+import { ROOMS, roomTexture, WALL_H } from './art/backdrops';
 
-const FLOOR_Y = 124;
+const FLOOR_Y = WALL_H;
 
-/** Objetos decorativos de la guarida: precio y si van en la pared o en el piso. */
-export const DEN_ITEMS = [
-  { id: 'peluche', price: 6, wall: false, scale: 3 },
-  { id: 'lampara_luna', price: 8, wall: false, scale: 3 },
-  { id: 'poster', price: 10, wall: true, scale: 2 },
-] as const;
+export interface DenItem {
+  id: string;
+  price: number;
+  /** Atlas y frame del dibujo. */
+  atlas: 'props' | 'interiors';
+  frame: string;
+  scale: number;
+  /** Va colgado en la pared. */
+  wall?: boolean;
+  /** Va en el piso por debajo de todo (alfombras). */
+  decal?: boolean;
+}
 
-type DenItem = (typeof DEN_ITEMS)[number];
+/** Objetos de la guarida: los primeros son arte propio y el resto sale del paquete Modern Interiors. */
+export const DEN_ITEMS: DenItem[] = [
+  { id: 'peluche', price: 6, atlas: 'props', frame: 'peluche', scale: 3 },
+  { id: 'lampara_luna', price: 8, atlas: 'props', frame: 'lampara_luna', scale: 3 },
+  { id: 'poster', price: 10, atlas: 'props', frame: 'poster', scale: 2, wall: true },
+  { id: 'globo', price: 4, atlas: 'interiors', frame: 'globo', scale: 2 },
+  { id: 'cuadro', price: 4, atlas: 'interiors', frame: 'cuadro_b', scale: 2, wall: true },
+  { id: 'palma', price: 5, atlas: 'interiors', frame: 'palma', scale: 2 },
+  { id: 'lampara_pie', price: 7, atlas: 'interiors', frame: 'lampara_pie', scale: 2 },
+  { id: 'estante', price: 8, atlas: 'interiors', frame: 'estante_libros', scale: 2 },
+  { id: 'alfombra', price: 9, atlas: 'interiors', frame: 'alfombra_rosa', scale: 2, decal: true },
+  { id: 'sofa', price: 12, atlas: 'interiors', frame: 'sofa_rosa', scale: 2 },
+];
 
 /**
  * Guarida de Pulguita: un cuarto propio donde gastar cristales. Se compra en la tienda, se toca el piso (o la
@@ -42,7 +60,7 @@ export class DenScene extends Phaser.Scene {
     this.objects.clear();
     this.cameras.main.fadeIn(300, 27, 16, 48);
     audio.playMusic('guarida');
-    this.add.image(0, 0, denTexture(this, 'den', GAME_W, GAME_H)).setOrigin(0);
+    this.add.image(0, 0, roomTexture(this, 'den', GAME_W / 2, GAME_H / 2, ROOMS.guarida)).setOrigin(0).setScale(2);
     // ventana redonda con la luna
     const w = this.add.graphics();
     w.fillStyle(COLORS.ink, 1).fillCircle(150, 60, 34);
@@ -51,7 +69,6 @@ export class DenScene extends Phaser.Scene {
     w.fillStyle(0x2e1a4c, 1).fillCircle(165, 48, 8);
     w.lineStyle(3, COLORS.ink, 1).lineBetween(120, 60, 180, 60).lineBetween(150, 30, 150, 90);
     this.add.image(470, 220, 'props', 'cama').setScale(3).setOrigin(0.5, 1).setDepth(220);
-    this.add.image(300, 240, 'props', 'alfombra').setScale(2).setOrigin(0.5, 0.5).setDepth(1);
 
     const pul = this.add.sprite(250, 280, 'chars', 'pulguita/down_0').setScale(3).setOrigin(0.5, 1).setDepth(280).play('pulguita_idle_down');
     const lumi = this.add.sprite(330, 250, 'chars', 'lumi/left_0').setScale(3).setOrigin(0.5, 1).setDepth(281).play('lumi_idle_left');
@@ -83,17 +100,18 @@ export class DenScene extends Phaser.Scene {
 
   private clampPos(def: DenItem, x: number, y: number) {
     const cx = Phaser.Math.Clamp(x, 40, GAME_W - 40);
-    const cy = def.wall ? Phaser.Math.Clamp(y, 76, FLOOR_Y - 40) : Phaser.Math.Clamp(y, FLOOR_Y + 40, GAME_H - 70);
+    const cy = def.wall ? Phaser.Math.Clamp(y, 40, FLOOR_Y - 80) : def.decal ? Phaser.Math.Clamp(y, FLOOR_Y + 50, GAME_H - 60) : Phaser.Math.Clamp(y, FLOOR_Y + 30, GAME_H - 70);
     return { x: Math.round(cx), y: Math.round(cy) };
   }
 
   private spawn(def: DenItem, x: number, y: number) {
-    const img = this.add.image(x, y, 'props', def.id).setScale(def.scale).setOrigin(0.5, def.wall ? 0.5 : 1).setDepth(def.wall ? 5 : y);
+    const depthOf = (yy: number) => (def.wall ? 5 : def.decal ? 2 : yy);
+    const img = this.add.image(x, y, def.atlas, def.frame).setScale(def.scale).setOrigin(0.5, def.wall || def.decal ? 0.5 : 1).setDepth(depthOf(y));
     img.setInteractive({ draggable: true, useHandCursor: true });
     this.input.setDraggable(img);
     img.on('drag', (_p: Phaser.Input.Pointer, dx: number, dy: number) => {
       const c = this.clampPos(def, dx, dy);
-      img.setPosition(c.x, c.y).setDepth(def.wall ? 5 : c.y);
+      img.setPosition(c.x, c.y).setDepth(depthOf(c.y));
     });
     img.on('dragend', () => {
       this.save(def.id, img.x, img.y);
@@ -136,27 +154,52 @@ export class DenScene extends Phaser.Scene {
     const s = state();
     const c = this.add.container(0, 0).setDepth(9000);
     const g = this.add.graphics();
-    g.fillStyle(COLORS.ink, 1).fillRoundedRect(40, 80, GAME_W - 80, 200, 18);
-    g.fillStyle(0x3a2260, 1).fillRoundedRect(44, 84, GAME_W - 88, 192, 16);
+    c.add(this.add.rectangle(0, 0, GAME_W, GAME_H, COLORS.ink, 0.5).setOrigin(0).setInteractive().on('pointerup', () => this.toggleShop()));
+    g.fillStyle(COLORS.ink, 1).fillRoundedRect(14, 66, GAME_W - 28, 262, 18);
+    g.fillStyle(0x3a2260, 1).fillRoundedRect(18, 70, GAME_W - 36, 254, 16);
     c.add(g);
-    c.add(ptext(this, GAME_W / 2, 104, t('den.shop'), { scale: 2, color: COLORS.pink, origin: [0.5, 0.5] }));
+    c.add(ptext(this, GAME_W / 2, 88, t('den.shop'), { scale: 2, color: COLORS.pink, origin: [0.5, 0.5] }));
+    const cols = 5;
+    const cw = 116;
+    const ch = 106;
     DEN_ITEMS.forEach((def, i) => {
-      const x = 140 + i * 180;
-      const card = this.add.graphics();
-      card.fillStyle(COLORS.cream, 1).fillRoundedRect(x - 76, 124, 152, 140, 12);
-      c.add(card);
-      c.add(this.add.image(x, 168, 'props', def.id).setScale(def.id === 'poster' ? 2 : 2.5));
-      c.add(ptext(this, x, 206, t(`den.${def.id}`), { scale: 1, color: COLORS.ink, shadow: false, origin: [0.5, 0.5] }));
+      const x = GAME_W / 2 + ((i % cols) - (cols - 1) / 2) * (cw + 4);
+      const y = 162 + Math.floor(i / cols) * (ch + 6);
       const owned = s.data.den.owned.includes(def.id);
       const placed = this.objects.has(def.id);
-      const label = owned ? (placed ? t('den.owned') : t('den.placeShort')) : String(def.price);
-      const btn = new Button(this, x, 238, label, () => this.buy(def), {
-        icon: owned ? undefined : 'cristal',
-        w: 130,
-        fill: owned ? COLORS.lilac : COLORS.gold,
-      });
-      if (owned && placed) btn.setEnabled(false);
-      c.add(btn);
+      const card = this.add.container(x, y);
+      const bg = this.add.graphics();
+      bg.fillStyle(COLORS.ink, 1).fillRoundedRect(-cw / 2 - 2, -ch / 2 - 2, cw + 4, ch + 4, 12);
+      bg.fillStyle(owned ? 0xead6f7 : COLORS.cream, 1).fillRoundedRect(-cw / 2, -ch / 2, cw, ch, 10);
+      const fr = this.textures.getFrame(def.atlas, def.frame);
+      const k = Math.min(3, 44 / Math.max(fr.width, fr.height));
+      const icon = this.add.image(0, -16, def.atlas, def.frame).setScale(k);
+      const name = ptext(this, 0, 18, t(`den.${def.id}`), { scale: 1, color: COLORS.ink, shadow: false, origin: [0.5, 0.5], maxWidth: cw - 8, align: 'center' });
+      const price = owned
+        ? ptext(this, 0, 38, placed ? t('den.owned') : t('den.placeShort'), { color: COLORS.purple, shadow: false, origin: [0.5, 0.5] })
+        : ptext(this, 6, 38, String(def.price), { color: COLORS.pinkDark, shadow: false, origin: [0.5, 0.5] });
+      card.add([bg, icon, name, price]);
+      if (!owned) card.add(this.add.image(-16, 38, 'props', 'cristal').setScale(1.5));
+      card.setSize(cw, ch).setInteractive({ useHandCursor: true });
+      if (owned && placed) card.setAlpha(0.6);
+      else {
+        let down = false;
+        card.on('pointerdown', () => {
+          down = true;
+          card.setScale(0.94);
+          audio.tap();
+        });
+        card.on('pointerout', () => {
+          down = false;
+          card.setScale(1);
+        });
+        card.on('pointerup', () => {
+          card.setScale(1);
+          if (down) this.buy(def);
+          down = false;
+        });
+      }
+      c.add(card);
     });
     this.shop = c;
   }
