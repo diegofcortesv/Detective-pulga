@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "sprites": "tsx scripts/build-sprites.ts && tsx scripts/build-interiors.ts && tsx scripts/build-icons.ts",
+    "sprites": "tsx scripts/build-sprites.ts && tsx scripts/build-interiors.ts && tsx scripts/build-icons.ts && tsx scripts/build-sizes.ts",
     "build": "npm run sprites && tsc --noEmit && vite build",
     "preview": "vite preview",
     "lint": "eslint .",

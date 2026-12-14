@@ -12,6 +12,15 @@ interface AnimDef {
   repeat: number;
 }
 
+const ATLASES = ['chars', 'portraits', 'props', 'interiors'] as const;
+const TILES = ['piso_hotel', 'piso_lab', 'piso_guarida', 'zocalo_hotel', 'zocalo_lab', 'zocalo_guarida'];
+
+declare global {
+  interface Window {
+    __pulguitaFixedImages?: string[];
+  }
+}
+
 export class PreloadScene extends Phaser.Scene {
   constructor() {
     super('Preload');
@@ -29,18 +38,32 @@ export class PreloadScene extends Phaser.Scene {
     const base = 'assets/gen/';
     // Cada build pide sus propios archivos: así un celular no mezcla un atlas viejo en caché con uno nuevo.
     const v = `?v=${__BUILD_ID__}`;
-    this.load.atlas('chars', `${base}chars.png${v}`, `${base}chars.json${v}`);
-    this.load.atlas('portraits', `${base}portraits.png${v}`, `${base}portraits.json${v}`);
-    this.load.atlas('props', `${base}props.png${v}`, `${base}props.json${v}`);
-    this.load.atlas('interiors', `${base}interiors.png${v}`, `${base}interiors.json${v}`);
-    for (const t of ['piso_hotel', 'piso_lab', 'piso_guarida', 'zocalo_hotel', 'zocalo_lab', 'zocalo_guarida'])
-      this.load.image(`t_${t}`, `${base}tiles/${t}.png${v}`);
+    // Los atlas se cargan como imagen + JSON por separado y se arman en create(), después de comprobar
+    // que cada imagen llegó con su tamaño original (ver restoreImage).
+    for (const a of ATLASES) {
+      this.load.image(`${a}__img`, `${base}${a}.png${v}`);
+      this.load.json(`${a}__atlas`, `${base}${a}.json${v}`);
+    }
+    for (const t of TILES) this.load.image(`t_${t}`, `${base}tiles/${t}.png${v}`);
     this.load.image('font', `${base}font.png${v}`);
     this.load.json('fontmeta', `${base}font.json${v}`);
+    this.load.json('sizes', `${base}sizes.json${v}`);
     this.load.json('anims', `${base}anims.json${v}`);
   }
 
   create() {
+    const sizes = (this.cache.json.get('sizes') ?? {}) as Record<string, [number, number]>;
+    const fixed: string[] = [];
+    for (const a of ATLASES) {
+      const src = this.restoreImage(`${a}__img`, sizes[`${a}.png`], fixed);
+      this.textures.addAtlas(a, src as HTMLImageElement, this.cache.json.get(`${a}__atlas`));
+      this.textures.remove(`${a}__img`);
+    }
+    for (const t of TILES) this.replaceIfFixed(`t_${t}`, sizes[`tiles/${t}.png`], fixed);
+    this.replaceIfFixed('font', sizes['font.png'], fixed);
+    window.__pulguitaFixedImages = fixed;
+    if (fixed.length) console.warn('Imágenes reescaladas por el servidor; se restauró su tamaño:', fixed.join(', '));
+
     const meta = this.cache.json.get('fontmeta') as { chars: string; width: number; height: number; perRow: number };
     const font = Phaser.GameObjects.RetroFont.Parse(this, {
       image: 'font',
@@ -65,6 +88,32 @@ export class PreloadScene extends Phaser.Scene {
     audio.setEnabled(st.data.settings.sound);
     audio.softScares = st.data.settings.scare === 'suave';
     this.scene.start('Title');
+  }
+
+  /**
+   * Algunos CDN (p. ej. la optimización de imágenes de Hostinger) entregan los PNG reescalados o
+   * recomprimidos. Los sprites se recortan por coordenadas exactas, así que una imagen de otro tamaño
+   * muestra trozos de otros personajes. Si el tamaño no coincide, se redibuja al original sin suavizado.
+   */
+  private restoreImage(key: string, size: [number, number] | undefined, fixed: string[]): HTMLImageElement | HTMLCanvasElement {
+    const img = this.textures.get(key).getSourceImage() as HTMLImageElement;
+    if (!size || (img.width === size[0] && img.height === size[1])) return img;
+    fixed.push(`${key} ${img.width}x${img.height} -> ${size[0]}x${size[1]}`);
+    const c = document.createElement('canvas');
+    c.width = size[0];
+    c.height = size[1];
+    const ctx = c.getContext('2d')!;
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(img, 0, 0, size[0], size[1]);
+    return c;
+  }
+
+  private replaceIfFixed(key: string, size: [number, number] | undefined, fixed: string[]) {
+    const src = this.restoreImage(key, size, fixed);
+    if (src instanceof HTMLCanvasElement) {
+      this.textures.remove(key);
+      this.textures.addCanvas(key, src);
+    }
   }
 
   private makeTextures() {

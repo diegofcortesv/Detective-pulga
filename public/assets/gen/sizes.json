@@ -1,0 +1,46 @@
+{
+ "chars.png": [
+  1024,
+  64
+ ],
+ "font.png": [
+  96,
+  77
+ ],
+ "interiors.png": [
+  1024,
+  64
+ ],
+ "portraits.png": [
+  2048,
+  1024
+ ],
+ "props.png": [
+  2048,
+  128
+ ],
+ "tiles/piso_guarida.png": [
+  48,
+  32
+ ],
+ "tiles/piso_hotel.png": [
+  48,
+  32
+ ],
+ "tiles/piso_lab.png": [
+  48,
+  32
+ ],
+ "tiles/zocalo_guarida.png": [
+  16,
+  32
+ ],
+ "tiles/zocalo_hotel.png": [
+  16,
+  32
+ ],
+ "tiles/zocalo_lab.png": [
+  16,
+  32
+ ]
+}
